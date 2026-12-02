@@ -138,16 +138,27 @@ It prints one line per surface, then the combined report: the total, the machine
 
 Run these from your work folder (`~/job-search` above), with `scripts/` standing for `$KIT/scripts/`. The score files quote your resume, so they stay outside git too.
 
-1. Set up your portfolio repo as the source of truth: copy `templates/portfolio.json` and `templates/portfolio-repo/gitignore` (as `.gitignore`) into it, then start the Brag Database: `python3 scripts/friday_setup.py --portfolio ~/code/portfolio --since 2026-01-01`
-2. Save 10+ real postings for the roles you want into a `postings/` folder (optional; O*NET alone works).
-3. Step 1, resume: `python3 scripts/resume_score.py --resume ~/resumes/me.pdf --onet 15-1252.00 --postings postings --json resume-score.json`
-   Per posting: `python3 scripts/screen_grade.py split --greenhouse <board> --job <id> --out quals.json`, grade each qualification with `resume-scorer`, then `python3 scripts/screen_grade.py grade --resume ~/resumes/me.pdf --quals quals.json --grades grades.json --portfolio portfolio.json --md screen.md`
-4. Step 2, LinkedIn: `python3 scripts/linkedin_score.py --profile linkedin.txt --market resume-score.json --portfolio portfolio.json --resume ~/resumes/me.pdf --json linkedin-score.json`
-5. Step 3, GitHub: `python3 scripts/github_score.py --user yourhandle --repos repo-a,repo-b --market resume-score.json --portfolio portfolio.json --json github-score.json`
-6. Step 4, portfolio: `python3 scripts/portfolio_audit.py --url https://yourname.dev --portfolio portfolio.json --checklist checklist.json --json portfolio-score.json` (the `portfolio-scorer` skill writes `checklist.json`), then `python3 scripts/sync_check.py --portfolio portfolio.json --resume ~/resumes/me.pdf --linkedin linkedin.txt --github yourhandle --md sync.md`
-7. Step 5, two scores and the resume gate: `python3 scripts/scorecard.py composite --resume resume-score.json --linkedin linkedin-score.json --github github-score.json --portfolio portfolio-score.json --sync sync.md --screen screen.json --json composite.json` (write `screen.json` with `screen_grade.py grade --out`)
-8. Step 6, plan: `python3 scripts/scorecard.py plan --composite composite.json --md plan.md`
-9. Step 7, rebuild: `python3 scripts/resume_rebuild.py --portfolio portfolio.json --brag ~/code/portfolio/brag/entries --market resume-score.json --out ~/resumes/me-backend-resume.txt`, then `--check` the finished PDF.
+1. Set up your portfolio repo as the source of truth:
+   1. Copy `templates/portfolio.json` and `templates/portfolio-repo/gitignore` (as `.gitignore`) into it,
+   2. Start the Brag Database: `python3 scripts/friday_setup.py --portfolio ~/code/portfolio --since 2026-01-01`
+2. Save 10+ real postings for the roles you want into a `postings/` folder. You can substitute an O\*NET skill identifier with the `--onet` parameter for some commands, but later commands require the output `screen.md`
+   1. Save the 10+ postings into the `postings/` folder.
+   1. Per posting:
+      1. `python3 scripts/screen_grade.py split --greenhouse <board> --job <id> --out quals.json`
+      2. grade each qualification with `resume-scorer`
+      3. `python3 scripts/screen_grade.py grade --resume ~/resumes/me.pdf --quals quals.json --grades grades.json --portfolio portfolio.json --md screen.md`
+3. Resume: `python3 scripts/resume_score.py --resume ~/resumes/me.pdf --onet 15-1252.00 --postings postings --json resume-score.json`
+4. LinkedIn: `python3 scripts/linkedin_score.py --profile linkedin.txt --market resume-score.json --portfolio portfolio.json --resume ~/resumes/me.pdf --json linkedin-score.json`
+5. GitHub: `python3 scripts/github_score.py --user yourhandle --repos repo-a,repo-b --market resume-score.json --portfolio portfolio.json --json github-score.json`
+6. Portfolio:
+   1. `python3 scripts/portfolio_audit.py --url https://yourname.dev --portfolio portfolio.json --checklist checklist.json --json portfolio-score.json` (the `portfolio-scorer` skill writes `checklist.json`)
+   2. `python3 scripts/sync_check.py --portfolio portfolio.json --resume ~/resumes/me.pdf --linkedin linkedin.txt --github yourhandle --md sync.md`
+7. Two scores and the resume gate:
+   1. `python3 scripts/scorecard.py composite --resume resume-score.json --linkedin linkedin-score.json --github github-score.json --portfolio portfolio-score.json --sync sync.md --screen screen.json --json composite.json` (write `screen.json` with `screen_grade.py grade --out`)
+8. Generate a plan: `python3 scripts/scorecard.py plan --composite composite.json --md plan.md`
+9. Rebuild your resume:
+   1. `python3 scripts/resume_rebuild.py --portfolio portfolio.json --brag ~/code/portfolio/brag/entries --market resume-score.json --out ~/resumes/me-backend-resume.txt`,
+   2. Then rerun the command with `--check` to check the finished PDF.
 10. Track every application: `python3 scripts/funnel.py init --file ~/job-search/funnel.csv`
 
 ## Data sources (all public, no API key)
