@@ -65,6 +65,37 @@ class TestLexicon(unittest.TestCase):
         for s in ("PostgreSQL", "pgvector", "Kubernetes", "CI/CD"):
             self.assertIn(s, found)
 
+    def test_vendorless_common_words_do_not_match_prose(self):
+        products = ["Microsoft Teams", "Google Drive", "Microsoft Project", "Microsoft Office software",
+                    "Oracle Cloud software"]
+        vocab = lexicon.build_vocab(products)
+        prose = "Work with sales teams to drive growth on the project from our office, in the cloud."
+        self.assertFalse(lexicon.find_skills(prose, vocab) & set(products))
+        qualified = "Microsoft Teams, Google Drive, Microsoft Project, Microsoft Office and Oracle Cloud"
+        self.assertEqual(lexicon.find_skills(qualified, vocab) & set(products), set(products))
+
+    def test_generated_acronym_boundary(self):
+        for product in ("Component object model COM software", "Microsoft COM"):
+            with self.subTest(product=product):
+                vocab = lexicon.build_vocab([product])
+                self.assertNotIn(product, lexicon.find_skills("Email me@you.com", vocab))
+                self.assertIn(product, lexicon.find_skills("Used COM APIs", vocab))
+        self.assertIn("PostgreSQL", lexicon.find_skills("org.postgresql.Driver", lexicon.CURATED))
+
+    def test_two_letter_acronym_is_ambiguous(self):
+        vocab = lexicon.build_vocab(["Ext JS"])
+        self.assertNotIn("Ext JS", lexicon.find_skills("Wrote JS", vocab))
+        self.assertIn("Ext JS", lexicon.find_skills("Built an Ext JS app", vocab))
+        self.assertEqual(lexicon.find_skills("Next.js and Node.js", vocab), {"Next.js", "Node.js"})
+
+    def test_vendor_and_acronym_aliases_still_work(self):
+        for product, alias in (("Atlassian JIRA", "JIRA"), ("Microsoft Azure software", "Azure"),
+                               ("Microsoft Excel", "Excel"), ("Microsoft Word", "Word"),
+                               ("Extensible markup language XML", "XML"), ("Visual C#", "C#"),
+                               ("Amazon Simple Storage Service S3", "S3")):
+            with self.subTest(product=product):
+                self.assertIn(product, lexicon.find_skills(alias, lexicon.build_vocab([product])))
+
 
 class TestScoring(unittest.TestCase):
     def setUp(self):
@@ -698,6 +729,22 @@ class TestResumeScoreRules(unittest.TestCase):
         lines = sg.sections(self.RESUME)
         spans = rs.role_spans(lines, now)
         return {k: rs.grade_skill(k, v, lines, spans, now)[0] for k in ("Python", "Kubernetes", "Terraform", "Apache Kafka", "Docker")}
+
+    def test_sales_teams_do_not_create_a_gap_and_excel_gets_credit(self):
+        import resume_score as rs
+        rows = [{"skill": name, "hot": False, "in_demand": False} for name in
+                ("Microsoft Teams", "Microsoft Excel", "Microsoft Azure software", "Atlassian JIRA",
+                 "Extensible markup language XML")]
+        posts = [{"text": "Support sales teams using Excel and Azure."},
+                 {"text": "Support sales teams using Azure, JIRA and XML."}]
+        resume = self.RESUME.replace("Python, Docker", "Excel, Jira, XML")
+        result = rs.score(resume, rows, posts, now=2026)
+        skills = {s["skill"]: s for s in result["skills"]}
+        self.assertEqual(set(skills), {"Microsoft Excel", "Azure", "Jira", "XML"})
+        self.assertEqual(skills["Microsoft Excel"]["posting_share"], 0.5)
+        self.assertEqual(skills["Microsoft Excel"]["grade"], "listed")
+        self.assertEqual(skills["Azure"]["posting_share"], 1.0)
+        self.assertEqual(max(result["skills"], key=lambda s: s["lift"])["skill"], "Azure")
 
     def test_wrapped_bullet_digits_in_names_and_stale_by_month(self):
         import datetime as dt
