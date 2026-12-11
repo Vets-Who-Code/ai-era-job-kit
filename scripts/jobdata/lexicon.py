@@ -63,6 +63,9 @@ CURATED: dict[str, list[str]] = {
 
 # O*NET examples lead with the vendor ("Atlassian JIRA", "Microsoft Azure software"); resumes don't.
 _VENDORS = r"^(?:microsoft|atlassian|apache|oracle|amazon|google|ibm|adobe|red hat|the)\s+"
+# Short forms seen in posting prose: "sales teams", "drive growth", "the project",
+# "our office", "in the cloud". Keep other product aliases such as Excel and Word.
+_AMBIGUOUS_SHORT_NAMES = {"teams", "drive", "project", "office", "cloud"}
 # A quantity, not a digit inside a name: "40%", "10,000", "$2M", "3x" count; "S3", "EC2", "OAuth2", "24/7" don't.
 _NUMBER = re.compile(r"(?<![\w.#/-])\$?\d[\d,]*(?:\.\d+)?(?:%|\+|x|k|m|b|ms|s|gb|mb|tb)?(?![\w/])", re.I)
 
@@ -94,13 +97,15 @@ def build_vocab(onet_skills: list[str] | None = None) -> dict[str, list[str]]:
         core = re.sub(r"\b(software|platform|language|framework)\b", "", name, flags=re.I).strip(" ,")
         if len(core) >= 2:
             aliases = [core.lower()]
-            short = re.sub(_VENDORS, "", core, flags=re.I).strip()
-            if len(short) >= 3 and short.lower() != core.lower():
-                aliases.append(short.lower())
-            # "Extensible markup language XML": the trailing acronym is what people write
+            short = re.sub(_VENDORS, "", core, flags=re.I).strip().lower()
             m = re.search(r"\s([A-Z][A-Z0-9+#.]{1,})$", core)
-            if m and " " in core:
-                aliases.append(m.group(1).lower())
+            acronym = m.group(1).lower() if m else ""
+            if len(short) >= 3 and short not in (core.lower(), acronym) and short not in _AMBIGUOUS_SHORT_NAMES:
+                aliases.append(short)
+            # Skip two-letter acronyms like JS, but keep C# and S3. A generated
+            # acronym must stand alone: COM is a skill in "COM APIs", not in "you.com".
+            if acronym and acronym not in _AMBIGUOUS_SHORT_NAMES and (len(acronym) >= 3 or not acronym.isalpha()):
+                aliases.append(r"(?<![a-z0-9.])" + re.escape(acronym) + r"(?![a-z0-9])")
             vocab[name] = aliases
             known.add(name.lower())
     return vocab
