@@ -1,0 +1,70 @@
+"""Which job market a run scores against: `--market us` (the default) or `--market in`.
+
+One small table and one function, on purpose. Everything that differs by market goes through here, so the
+scorers don't grow `if india:` branches, and a new market (issue #3 proposes `eu`) is one more entry.
+
+            us (default)                          in
+skills      O*NET Technology Skills, live         the same O*NET list, ranked by your saved India postings
+                                                  (no Indian source publishes skills per occupation; see
+                                                  references/india-sources.md)
+outlook     BLS Employment Projections, live      MoSPI PLFS state context, live (not role-specific)
+location    not used                              a city, region or state, resolved by jobdata/regions.py
+offer       templates/offer-matrix.md             templates/offer-matrix-in.md (CTC, fixed vs variable)
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+DEFAULT = "us"
+
+
+@dataclass(frozen=True)
+class Market:
+    code: str
+    name: str
+    skills_source: str
+    outlook_source: str
+    offer_template: str
+    needs_location: bool = False
+
+
+MARKETS = {
+    "us": Market("us", "United States", "O*NET Technology Skills", "BLS Employment Projections",
+                 "templates/offer-matrix.md"),
+    "in": Market("in", "India", "O*NET Technology Skills (a US taxonomy), ranked by your saved India postings",
+                 "MoSPI PLFS (state and all-India labour-market context)", "templates/offer-matrix-in.md",
+                 needs_location=True),
+}
+ALIASES = {"usa": "us", "united states": "us", "india": "in", "ind": "in"}
+
+
+def get(code: str | None) -> Market:
+    key = (code or DEFAULT).strip().lower()
+    key = ALIASES.get(key, key)
+    if key not in MARKETS:
+        raise ValueError(f"Unknown market {code!r}. Choose one of: " + ", ".join(
+            f"{k} ({m.name}{', default' if k == DEFAULT else ''})" for k, m in MARKETS.items()))
+    return MARKETS[key]
+
+
+def outlook(market: Market, onet_code: str, location: str | None = None, *, bls=None, plfs=None) -> dict:
+    """The outlook block for a report. Raises FetchError when the live pull fails, like every source in the kit.
+
+    us: BLS 10-year growth and openings for the occupation (unchanged from before markets existed).
+    in: PLFS unemployment, participation and earnings for all of India plus the state(s) of `location`.
+        PLFS has no occupation-level outlook, so this is context for the place, not a forecast for the role.
+    """
+    if market.code == "us":
+        from . import bls as bls_mod
+        o = (bls or bls_mod.Bls()).projections(onet_code)
+        return {"growth_pct_10yr": o.get("growth_pct_10yr"),
+                "annual_openings_thousands": o.get("annual_openings_thousands"), "source": o.get("source")}
+    if market.code == "in":
+        from . import plfs as plfs_mod
+        from . import regions
+        place = regions.resolve(location) if location else {"input": None, "city": None, "region": None,
+                                                              "states": [], "remote": False}
+        ctx = (plfs or plfs_mod.Plfs()).context(place["states"])
+        return {"kind": "plfs", "location": place, **ctx}
+    raise ValueError(f"No outlook source for market {market.code!r}")

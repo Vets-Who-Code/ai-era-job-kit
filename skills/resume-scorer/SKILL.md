@@ -20,6 +20,7 @@ Rankers also read LinkedIn and GitHub alongside the resume (steps 2 and 3). Old 
    `python3 $KIT/scripts/resume_score.py --resume <file> --onet <code> [--postings <dir>] --json resume-score.json --md resume-score.md`
    Find the code with `--role "<job title>"`. If the O*NET or BLS pull fails, the script stops (exit 3). Say so; don't fill in numbers.
    The score counts the best 10 of the lane's skills, weighted by demand (`--need`), so 100 means the ten most-wanted are proven, not every skill the occupation uses. [VWC]
+   **India:** add `--market in --location <city, region or state>`. The skills scoring is the same; live PLFS state figures replace the BLS outlook, and personal details (date of birth, a parent's name, a declaration) are flagged. PLFS is not a vacancy count or a salary benchmark: say so when you quote it.
 2. **If the parse gate fails, stop there.** No score until the format is fixed: that's what the screener does. A missing email or phone doesn't block the score; it's listed as a fix.
 3. **Screen Grade for one posting** (every application):
    `python3 $KIT/scripts/screen_grade.py split --greenhouse <board> --job <id> --out quals.json` (or `--lever`, `--ashby`, `--posting file.txt`)

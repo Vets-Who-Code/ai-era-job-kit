@@ -1,6 +1,6 @@
 # AI-Era Job Kit
 
-**Bottom line:** a free, portfolio-first toolkit for getting a software engineering job in the AI era. Your portfolio is the base; your resume, LinkedIn and GitHub are scored against the market and rebuilt from it. One scoring chain of 7 skills, 7 agents that use those skills, 4 commands and 12 no-dependency Python scripts. All market data is public, keyless and pulled live on every run. Every number behind a "why" names its source: see `METHOD.md`.
+**Bottom line:** a free, portfolio-first toolkit for getting a software engineering job in the AI era. Your portfolio is the base; your resume, LinkedIn and GitHub are scored against the market and rebuilt from it. One scoring chain of 7 skills, 7 agents that use those skills, 4 commands and 13 no-dependency Python scripts. All market data is public, keyless and pulled live on every run. Every number behind a "why" names its source: see `METHOD.md`.
 
 **The Three Laws:**
 1. Measure everything.
@@ -134,6 +134,35 @@ It prints one line per surface, then the combined report: the total, the machine
 
 **After the first run it's just `python3 $KIT/scripts/score_all.py`**, or `/score-all` in Claude Code. Your answers are saved to `score-all.json` in the folder; pass a flag again to change one. If a live pull fails, that surface is left out and named at the end. An older score is never used in its place. On a shared network, `export GITHUB_TOKEN=$(gh auth token)` first so GitHub's hourly limit doesn't stop you.
 
+## Job market: US (default) or India
+
+Every script scores against the US market unless you say otherwise. Add `--market in` to step 1, the whole chain or the market snapshot to score against India:
+
+```
+python3 $KIT/scripts/score_all.py --resume my-resume.pdf --role "software developer" \
+    --market in --location Bengaluru --postings postings
+```
+
+| | `--market us` (default) | `--market in` |
+|---|---|---|
+| Skills the resume is graded on | Live O*NET, ranked by your postings | The same O*NET list, ranked by your saved **India** postings. No Indian source publishes skills per occupation, so bring 10+ India postings |
+| Outlook beside the score | BLS 10-year growth and openings for the occupation | Live PLFS (MoSPI): unemployment, youth unemployment, participation and average salaried earnings for all of India and your state |
+| `--location` | Not used | A city (Bangalore or Bengaluru, Gurgaon or Gurugram), a region (Delhi NCR) or a state. PLFS reports states, so a city picks its state |
+| Extra flags | | Personal details a screener doesn't need (date of birth, a parent's name, marital status, a declaration), flagged and never scored. Notice period, CTC and service bonds are recognised as knockout questions |
+| Offer template | `templates/offer-matrix.md` | `templates/offer-matrix-in.md`: CTC broken into fixed, variable, joining bonus, ESOPs, PF and gratuity |
+
+PLFS is an official household survey: state and all-India averages across every occupation. It is not a list of vacancies and not a salary benchmark for any role or city, and every report says so with the period and the source. What it can and can't answer, and every India source we checked: `references/india-sources.md`. Cities and their states live in `scripts/jobdata/data/in_regions.json`; add one in a line.
+
+## Is the posting still open?
+
+Postings outlive the job, and aggregators copy them. Before you tailor a resume, check each saved link against the company's own careers board:
+
+```
+python3 $KIT/scripts/posting_check.py https://boards.greenhouse.io/acme/jobs/4012345 https://jobs.lever.co/beta/<id>
+```
+
+Greenhouse, Lever and Ashby links are checked live (open or closed). Any other link (LinkedIn, Naukri, Indeed, Dice) is marked "check by hand": find the same role on the company's careers page, and skip it if it isn't there. The kit never scrapes a job site.
+
 ## Quick start: the full chain (in order)
 
 Run these from your work folder (`~/job-search` above), with `scripts/` standing for `$KIT/scripts/`. The score files quote your resume, so they stay outside git too.
@@ -170,8 +199,9 @@ Run these from your work folder (`~/job-search` above), with `scripts/` standing
 | BLS Employment Projections | 10-year growth, annual openings, median wage | https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm |
 | BLS Public Data API v1 | OEWS wages, no registration (small daily quota) | https://www.bls.gov/developers/ |
 | Your saved postings, or public Greenhouse, Lever and Ashby boards | What employers ask for right now, including tools O*NET hasn't added | |
+| MoSPI PLFS API (`--market in` only) | India: unemployment, participation and salaried earnings by state, latest calendar year | https://esankhyiki.mospi.gov.in · API used by the official MCP server https://github.com/nso-india/esankhyiki-mcp |
 
-**Live-data rule:** the scorers and market tools stop with `STOPPED:` if O*NET or BLS can't be reached. They never fall back to remembered numbers. Steps 2 to 4 reuse the skill list step 1 saved in `resume-score.json`, so every surface is scored against one target; rerun step 1 to refresh it.
+**Live-data rule:** the scorers and market tools stop with `STOPPED:` if O*NET, BLS or (with `--market in`) PLFS can't be reached. They never fall back to remembered numbers. Steps 2 to 4 reuse the skill list step 1 saved in `resume-score.json`, so every surface is scored against one target; rerun step 1 to refresh it.
 
 ## You are the product
 
@@ -195,7 +225,9 @@ How the ATS works, claim by claim with sources: `references/ats-research.md`. Ne
 ```
 python3 -m unittest discover -s tests -v
 ```
-Offline tests with synthetic fixtures cover parsing, demand ranking, every step of the scoring chain (GitHub is stubbed), both O*NET layouts, the skill matcher's false positives, the screen grade (quote check, letters, parse gate, grader agreement, git refusal), the live-data stop, the funnel tracker and Friday Setup redaction.
+Live checks against MoSPI and Greenhouse are off by default: `JOBDATA_LIVE=1 python3 -m unittest tests.test_live -v`.
+
+Offline tests with synthetic fixtures cover the India market (locations, the PLFS client on recorded responses, the stop on empty or failed pulls, +91 numbers, personal-details flags, India knockouts), the posting check, parsing, demand ranking, every step of the scoring chain (GitHub is stubbed), both O*NET layouts, the skill matcher's false positives, the screen grade (quote check, letters, parse gate, grader agreement, git refusal), the live-data stop, the funnel tracker and Friday Setup redaction.
 
 ## Edit the skill vocabulary
 

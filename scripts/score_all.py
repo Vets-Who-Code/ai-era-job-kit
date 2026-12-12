@@ -44,7 +44,8 @@ import scorecard  # noqa: E402
 import screen_grade as sg  # noqa: E402
 
 SAVED = "score-all.json"
-KEYS = ("resume", "role", "onet", "postings", "linkedin", "github", "repos", "url", "portfolio", "checklist", "allow_repo")
+KEYS = ("resume", "role", "onet", "postings", "linkedin", "github", "repos", "url", "portfolio", "checklist", "allow_repo",
+        "market", "location")
 NAME = {"resume": "Resume", "linkedin": "LinkedIn", "github": "GitHub", "portfolio": "Portfolio"}
 
 
@@ -80,7 +81,8 @@ def run(s: dict, folder: pathlib.Path) -> int:
 
     lane = ["--onet", s["onet"]] if s.get("onet") else ["--role", s["role"]]
     allow = ["--allow-repo"] if s.get("allow_repo") else []
-    code, text = quiet(resume_score.main, ["--resume", at(s["resume"]), *lane, *opt("--postings", "postings"), *allow,
+    where = [*(["--market", s["market"]] if s.get("market") else []), *(["--location", s["location"]] if s.get("location") else [])]
+    code, text = quiet(resume_score.main, ["--resume", at(s["resume"]), *lane, *opt("--postings", "postings"), *allow, *where,
                                            "--json", out("resume-score.json"), "--md", out("resume-score.md")])
     if code == 1:  # read, but no score: the parse gate. The report says what to fix.
         print(text)
@@ -146,6 +148,8 @@ def main(argv=None) -> int:
     ap.add_argument("--checklist", help="the portfolio judgment pass (the portfolio-scorer skill writes it)")
     ap.add_argument("--allow-repo", action="store_true",
                     help="allow a work folder inside a private git repository (remembered for later runs)")
+    ap.add_argument("--market", help="job market: us (default) or in (India). Remembered for later runs")
+    ap.add_argument("--location", help="--market in: city, region or state, e.g. Bengaluru. Remembered for later runs")
     a = ap.parse_args(argv)
     folder = pathlib.Path(a.dir).expanduser().resolve()
     if not folder.is_dir():

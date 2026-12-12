@@ -35,6 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from jobdata import calibration as cal  # noqa: E402
 from jobdata import docs, lexicon  # noqa: E402
 from jobdata import market as mk  # noqa: E402
+from jobdata import regions  # noqa: E402
 from jobdata.net import FetchError  # noqa: E402
 
 HEADS = {
@@ -157,7 +158,8 @@ def score(text: str, market: dict, record: dict | None = None, resume: str | Non
     loc = s.get("location", "")
     rloc = prof.get("location", "")
     checks.append(C("Filters", "Location set" + (" and matches your record" if rloc else ""),
-                    bool(loc) and (not rloc or rloc.split(",")[0].lower() in loc.lower() or "remote" in (loc + rloc).lower()),
+                    bool(loc) and (not rloc or rloc.split(",")[0].lower() in loc.lower() or "remote" in (loc + rloc).lower()
+                                   or regions.same_place(rloc, loc)),  # "Bangalore" on the record, "Bengaluru" on LinkedIn
                     loc, 2, "Set the metro you're targeting, the same one as on your resume and portfolio."))
     # 3 Open to Work titles match the headline [VWC]
     otw = s.get("open_to_work", "")
