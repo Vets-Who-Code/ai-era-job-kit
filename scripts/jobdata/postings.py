@@ -99,3 +99,61 @@ def gather(folder: str | None, boards: list[str], role_filter: str | None) -> tu
         except (FetchError, ValueError) as e:
             warnings.append(str(e))
     return postings, warnings
+
+
+# ---------------------------------------------------------------- is this posting still open?
+# Job sites keep postings up after the role is filled, and aggregators copy them. The company's own applicant
+# tracking system (ATS) is where its careers page reads from, so it is the record of what is open. These three
+# boards publish a public, keyless API for exactly that purpose. Any other link is reported as "check by hand":
+# the kit does not scrape job sites.
+_JOB_URLS = [
+    ("greenhouse", re.compile(r"(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/(?:embed/job_app\?for=)?([\w-]+)/jobs/(\d+)", re.I)),
+    ("greenhouse", re.compile(r"greenhouse\.io/embed/job_app\?for=([\w-]+)&token=(\d+)", re.I)),
+    ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([\w.-]+)/([0-9a-f-]{36})", re.I)),
+    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([\w.%-]+)/([0-9a-f-]{36})", re.I)),
+]
+
+
+def parse_job_url(url: str) -> tuple[str, str, str] | None:
+    """(board kind, board name, job id) for a Greenhouse, Lever or Ashby job link, else None."""
+    for kind, rx in _JOB_URLS:
+        m = rx.search(url or "")
+        if m:
+            return kind, m.group(1), m.group(2)
+    return None
+
+
+def check_live(kind: str, board: str, job: str, get=None) -> dict:
+    """Ask the company's own board whether one job is still listed.
+
+    Returns {"status": "open" | "closed", "title", "updated", "source"}. A job the board no longer has (HTTP 404,
+    or absent from the board's list) is closed. Raises FetchError when the board can't be reached: unknown is
+    never reported as open or closed.
+    """
+    get = get or fetch_json
+    if kind == "greenhouse":
+        url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job}"
+        try:
+            d = get(url)
+        except FetchError as e:
+            if e.status == 404:
+                return {"status": "closed", "title": "", "updated": "", "source": url}
+            raise
+        return {"status": "open", "title": d.get("title", ""), "updated": d.get("updated_at", ""), "source": url}
+    if kind == "lever":
+        url = f"https://api.lever.co/v0/postings/{board}/{job}?mode=json"
+        try:
+            d = get(url)
+        except FetchError as e:
+            if e.status == 404:
+                return {"status": "closed", "title": "", "updated": "", "source": url}
+            raise
+        return {"status": "open", "title": d.get("text", ""), "updated": "", "source": url}
+    if kind == "ashby":
+        url = f"https://api.ashbyhq.com/posting-api/job-board/{board}"
+        d = get(url)  # Ashby has no single-job endpoint: the job is open if the board still lists it
+        for j in d.get("jobs", []):
+            if j.get("id") == job:
+                return {"status": "open", "title": j.get("title", ""), "updated": j.get("publishedAt", ""), "source": url}
+        return {"status": "closed", "title": "", "updated": "", "source": url}
+    raise ValueError(f"Unknown board type {kind!r}; use greenhouse, lever or ashby")
