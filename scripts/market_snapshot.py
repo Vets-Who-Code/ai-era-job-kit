@@ -8,6 +8,8 @@ Examples
   python3 market_snapshot.py --roles "software developer" "web developer"
   python3 market_snapshot.py --codes 15-1252.00 15-1254.00 --postings ./postings --out market-snapshot
   python3 market_snapshot.py --find "ai engineer"      # just list matching O*NET occupations
+  python3 market_snapshot.py --roles "software developer" --market in --location Bengaluru --postings ./postings
+      # India: PLFS state context in place of the BLS columns (PLFS has no per-occupation outlook)
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from jobdata import bls as bls_mod, demand as dm, onet as onet_mod, postings as post_mod  # noqa: E402
+from jobdata import markets as markets_mod, plfs as plfs_mod, regions  # noqa: E402
 from jobdata.net import FetchError  # noqa: E402
 
 
@@ -32,7 +35,15 @@ def main(argv=None) -> int:
     ap.add_argument("--boards", nargs="*", default=[])
     ap.add_argument("--role-filter")
     ap.add_argument("--out")
+    ap.add_argument("--market", default=markets_mod.DEFAULT, help="us (default) or in (India)")
+    ap.add_argument("--location", help="--market in: city, region or state for the PLFS context")
     a = ap.parse_args(argv)
+    try:
+        market = markets_mod.get(a.market)
+        place = regions.resolve(a.location) if a.location and market.code == "in" else None
+    except ValueError as e:
+        ap.error(str(e))
+    india = market.code == "in"
 
     try:
         on = onet_mod.Onet()
@@ -50,12 +61,12 @@ def main(argv=None) -> int:
         if not codes:
             ap.error("give --roles or --codes")
         posts, warn = post_mod.gather(a.postings, a.boards, a.role_filter)
-        b = bls_mod.Bls()
+        b = None if india else bls_mod.Bls()
         roles = []
         for c in dict.fromkeys(codes):
             tech = on.technology_skills(c)
             demand, _ = dm.build_demand(tech, posts, top=12)
-            o = b.projections(c)
+            o = {} if india else b.projections(c)
             roles.append({
                 "onet_code": c, "title": on.title(c),
                 "growth_pct_10yr": o.get("growth_pct_10yr"),
@@ -65,15 +76,25 @@ def main(argv=None) -> int:
                 "top_skills": [d.skill for d in demand],
                 "onet_url": onet_mod.ONLINE_SUMMARY.format(code=c),
             })
+        ctx = plfs_mod.Plfs().context(place["states"] if place else []) if india else None
     except FetchError as e:
         print(f"STOPPED: {e}", file=sys.stderr)
         return 3
 
-    lines = ["# Market snapshot (live O*NET + BLS)", "",
-             f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings", "",
-             "| Role | Code | 10-yr growth | Openings / yr (k) | Median wage | Top skills |",
-             "|---|---|---|---|---|---|"]
-    for L in sorted(roles, key=lambda x: -(x["annual_openings_thousands"] or 0)):
+    if india:
+        lines = ["# Market snapshot, India (live O*NET skills + PLFS context)", "",
+                 f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings. Skills basis: "
+                 + (f"{market.skills_source}." if posts else "O*NET's US flags only, because no India postings were "
+                    "given: save 10+ India postings for the role and pass --postings."), "", "| Role | Code | Top skills |", "|---|---|---|"]
+        lines += [f"| {L['title']} | {L['onet_code']} | {', '.join(L['top_skills'][:8])} |" for L in roles]
+        lines += ["", *plfs_mod.report_lines(ctx)]
+        roles = {"roles": roles, "plfs": ctx}
+    else:
+        lines = ["# Market snapshot (live O*NET + BLS)", "",
+                 f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings", "",
+                 "| Role | Code | 10-yr growth | Openings / yr (k) | Median wage | Top skills |",
+                 "|---|---|---|---|---|---|"]
+    for L in ([] if india else sorted(roles, key=lambda x: -(x["annual_openings_thousands"] or 0))):
         wage = f"${L['median_wage']:,.0f}" if L["median_wage"] else "n/a"
         lines.append(f"| {L['title']} | {L['onet_code']} | {L['growth_pct_10yr']}% | "
                      f"{L['annual_openings_thousands']} | {wage} | {', '.join(L['top_skills'][:8])} |")

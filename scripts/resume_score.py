@@ -41,6 +41,10 @@ What it does, in the ATS's own order:
 The per-posting Screen Grade (A to D) is screen_grade.py. Run this on the resume you send for the lane,
 that one per posting.
 
+Markets: --market us (default) is everything above. --market in keeps the same scoring and swaps the context
+around it: PLFS state labour-market figures replace the BLS outlook (--location picks the state), and a flag
+lists personal details Indian resumes often carry that a screener doesn't need. See jobdata/markets.py.
+
 Exit codes: 0 scored, 1 no score (parse gate failed), 2 bad input, 3 a live pull failed.
 """
 
@@ -59,6 +63,9 @@ from jobdata import bls as bls_mod  # noqa: E402
 from jobdata import calibration as cal  # noqa: E402
 from jobdata import demand as dm  # noqa: E402
 from jobdata import docs, lexicon  # noqa: E402
+from jobdata import markets as markets_mod  # noqa: E402
+from jobdata import plfs as plfs_mod  # noqa: E402
+from jobdata import regions  # noqa: E402
 from jobdata import onet as onet_mod  # noqa: E402
 from jobdata import postings as post_mod  # noqa: E402
 from jobdata.net import FetchError  # noqa: E402
@@ -179,8 +186,31 @@ def parse_breakers(text: str, lines: list[tuple[str, str]]) -> list[dict]:
     ]
 
 
+PERSONAL = [  # [VWC] details a screener doesn't need to judge the work. Common on Indian resumes; flagged, not scored.
+    ("Date of birth or age", re.compile(r"\b(date of birth|d\.\s?o\.\s?b\.?|dob|born on)\b|^\s*age\s*[:\-]", re.I)),
+    ("Marital status", re.compile(r"\bmarital status\b", re.I)),
+    ("A parent's or spouse's name", re.compile(r"\b(father|mother|husband|spouse|guardian)['’]?s?\s+name\b", re.I)),
+    ("Gender, religion or caste", re.compile(r"^\s*(gender|sex|religion|caste|community)\s*[:\-]", re.I)),
+    ("Nationality", re.compile(r"^\s*nationality\s*[:\-]", re.I)),
+    ("ID numbers (Aadhaar, PAN, passport)", re.compile(r"\b(aadhaa?r|pan (?:no|number|card)|passport (?:no|number))\b", re.I)),
+    ("A declaration", re.compile(r"\bi hereby declare\b|^\s*declaration\s*:?\s*$", re.I)),
+]
+
+
+def personal_details(text: str) -> list[dict]:
+    """Personal details to take off. Photos can't be seen in extracted text, so the report reminds you of them."""
+    out = []
+    for name, rx in PERSONAL:
+        line = next((l.strip() for l in text.splitlines() if rx.search(l)), None)
+        if line:
+            fix = ("Remove the declaration: it takes a line and proves nothing." if name == "A declaration" else
+                   "Remove it: a screener doesn't need it to judge your work, and it can invite bias.")
+            out.append({"flag": name, "line": line[:120], "fix": fix})
+    return out
+
+
 def score(text: str, onet_rows: list[dict], posts: list[dict], now=None, top: int = 25,
-          outside: dict[str, list[str]] | None = None, need: int = NEED) -> dict:
+          outside: dict[str, list[str]] | None = None, need: int = NEED, market: str = markets_mod.DEFAULT) -> dict:
     """now: a date, or a bare year (read as the end of that year). Defaults to today."""
     now = now or dt.date.today()
     year = now.year if isinstance(now, dt.date) else int(now)
@@ -188,7 +218,7 @@ def score(text: str, onet_rows: list[dict], posts: list[dict], now=None, top: in
     gate = sg.parse_gate(text, lines)
     breakers = parse_breakers(text, lines)
     demand, vocab = dm.build_demand(onet_rows, posts, top=top)
-    out = {"surface": "resume", "parse_gate": gate, "parse_breakers": breakers, "need": need,
+    out = {"surface": "resume", "market": market, "parse_gate": gate, "parse_breakers": breakers, "need": need,
            "postings": len(posts), "basis": "postings, O*NET breaks ties" if posts else "O*NET flags only (no postings given)"}
     if not sg.readable(gate):
         out.update(score=None, verdict="No score: fix the format first. A screener that can't parse the file gives no grade.")
@@ -207,6 +237,8 @@ def score(text: str, onet_rows: list[dict], posts: list[dict], now=None, top: in
                 "fix": "" if f["ok"] else f"Fix: {f['rule']}."} for f in fmt])
     out.update(skills=skills, checks=base, format=fmt, chronology=chronology(text, year),
                manipulation=sg.manipulation_flags(text, lines, vocab))
+    if market == "in":
+        out["personal_details"] = personal_details(text)
     return corroborate(out, outside)
 
 
@@ -273,8 +305,14 @@ def report_md(r: dict) -> str:
     if r.get("need"):
         L += [f"The score counts your best {min(r['need'], len(r['skills']))} of the lane's {len(r['skills'])} in-demand skills, "
               f"weighted by demand (--need). From the resume alone, before outside proof: {r.get('text_score')} / 100.", ""]
-    if o:
+    if o.get("kind") == "plfs":
+        L += plfs_mod.report_lines(o) + [""]
+    elif o:
         L += [f"BLS outlook (live): {o.get('growth_pct_10yr')}% 10-year growth, {o.get('annual_openings_thousands')}k openings a year.", ""]
+    if r.get("market") == "in":
+        L += [f"Skills basis: {markets_mod.get('in').skills_source}." + (
+              "" if r.get("postings") else " No India postings given, so the ranking is O*NET's US flags only: "
+              "save 10+ India postings for the role and pass --postings."), ""]
     if not r.get("corroborated"):
         L += ["No GitHub or LinkedIn evidence given, so no skill is proven yet. Proven needs the resume bullet with a number",
               "and the same skill in recent GitHub work or on LinkedIn. Run steps 2 and 3, then the composite (or rerun with --github and --linkedin).", ""]
@@ -288,6 +326,10 @@ def report_md(r: dict) -> str:
         L += ["", "## Be ready to explain (flagged, not scored)", *[f"- {c['flag']}: {c['detail']}. {c['fix']}" for c in r["chronology"]]]
     if r["manipulation"]:
         L += ["", "## Remove these", *[f"- {m['flag']} {m['line']}".rstrip() for m in r["manipulation"]]]
+    if r.get("personal_details"):
+        L += ["", "## Personal details to take off (flagged, not scored)",
+              *[f"- {p['flag']}: \"{p['line']}\". {p['fix']}" for p in r["personal_details"]],
+              "- A photo can't be seen in extracted text: if the file has one, remove it too."]
     L += ["", cal.NOTE, "", "Next: score LinkedIn, GitHub and the portfolio, then run the composite. It confirms proven skills from them."]
     return "\n".join(L)
 
@@ -307,11 +349,24 @@ def main(argv=None) -> int:
     ap.add_argument("--json")
     ap.add_argument("--md")
     ap.add_argument("--allow-repo", action="store_true", help="allow the resume and reports inside a private git repository")
+    ap.add_argument("--market", default=markets_mod.DEFAULT,
+                    help="job market: us (default, BLS outlook) or in (India, PLFS context). See jobdata/markets.py")
+    ap.add_argument("--location", help="--market in: the city, region or state you're targeting, e.g. Bengaluru, "
+                                       "\"Delhi NCR\" or Remote. PLFS reports states, so a city picks its state.")
     a = ap.parse_args(argv)
     if a.need < 1:
         ap.error("--need must be 1 or more")
     if not (a.onet or a.role):
         ap.error("give --onet or --role")
+    try:  # check the market and place before any file is read or any pull is made
+        market = markets_mod.get(a.market)
+        if a.location and not market.needs_location:
+            raise ValueError(f"--location is only used with --market in (this run is --market {market.code})")
+        if a.location:
+            regions.resolve(a.location)
+    except ValueError as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 2
     if not a.allow_repo and any(sg.in_git_repo(pathlib.Path(x).expanduser().resolve()) for x in (a.resume, a.json, a.md) if x):
         print("REFUSED: keep resumes and their scores outside any git repository, "
               "or pass --allow-repo if the repository is private.", file=sys.stderr)
@@ -335,11 +390,9 @@ def main(argv=None) -> int:
             return 2
         rows = on.technology_skills(code)
         posts, warn = post_mod.gather(a.postings, a.boards, a.role_filter)
-        r = score(text, rows, posts, top=a.top, outside=outside, need=a.need)
+        r = score(text, rows, posts, top=a.top, outside=outside, need=a.need, market=market.code)
         r.update(onet_code=code, title=on.title(code), onet_release=on.version, warnings=warn)
-        o = bls_mod.Bls().projections(code)
-        r["outlook"] = {"growth_pct_10yr": o.get("growth_pct_10yr"),
-                        "annual_openings_thousands": o.get("annual_openings_thousands"), "source": o.get("source")}
+        r["outlook"] = markets_mod.outlook(market, code, a.location, bls=bls_mod.Bls())
     except FetchError as e:
         print(f"STOPPED: {e}", file=sys.stderr)
         return 3

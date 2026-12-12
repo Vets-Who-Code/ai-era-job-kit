@@ -15,7 +15,13 @@ USER_AGENT = f"ai-job-course-kit/1.0 (+contact: {_CONTACT})"
 
 
 class FetchError(RuntimeError):
-    """Raised when a live pull fails. Callers must stop, not guess."""
+    """Raised when a live pull fails. Callers must stop, not guess.
+
+    status is the HTTP status when the server answered (404 means the page or job is gone), else None."""
+
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
 
 
 def fetch(url: str, *, timeout: int = 30, retries: int = 3, binary: bool = False,
@@ -40,7 +46,8 @@ def fetch(url: str, *, timeout: int = 30, retries: int = 3, binary: bool = False
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last_err = e
         time.sleep(2 ** attempt)
-    raise FetchError(f"Live pull failed for {url}: {last_err}")
+    raise FetchError(f"Live pull failed for {url}: {last_err}",
+                     status=last_err.code if isinstance(last_err, urllib.error.HTTPError) else None)
 
 
 def fetch_json(url: str, **kw):

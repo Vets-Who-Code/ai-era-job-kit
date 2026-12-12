@@ -1,0 +1,813 @@
+{
+ "https://api.mospi.gov.in/api/plfs/getFilterByIndicatorId?indicator_code=3&frequency_code=1": {
+  "data": {
+   "year": [
+    {
+     "year": "PLFS 2025"
+    },
+    {
+     "year": "PLFS 2024"
+    },
+    {
+     "year": "PLFS 2023"
+    },
+    {
+     "year": "PLFS 2022"
+    },
+    {
+     "year": "2023-24"
+    },
+    {
+     "year": "2022-23"
+    },
+    {
+     "year": "2021-22"
+    },
+    {
+     "year": "2020-21"
+    },
+    {
+     "year": "2019-20"
+    },
+    {
+     "year": "2018-19"
+    },
+    {
+     "year": "2017-18"
+    }
+   ],
+   "state": [
+    {
+     "state_code": 99,
+     "description": "All India"
+    },
+    {
+     "state_code": 31,
+     "description": "Andaman & Nicobar Islands"
+    },
+    {
+     "state_code": 1,
+     "description": "Andhra Pradesh"
+    },
+    {
+     "state_code": 2,
+     "description": "Arunachal Pradesh"
+    },
+    {
+     "state_code": 3,
+     "description": "Assam"
+    },
+    {
+     "state_code": 4,
+     "description": "Bihar"
+    },
+    {
+     "state_code": 32,
+     "description": "Chandigarh"
+    },
+    {
+     "state_code": 5,
+     "description": "Chhattisgarh"
+    },
+    {
+     "state_code": 33,
+     "description": "Dadra & Nagar Haveli"
+    },
+    {
+     "state_code": 38,
+     "description": "Dadra & Nagar Haveli & Daman & Diu"
+    },
+    {
+     "state_code": 34,
+     "description": "Daman & Diu"
+    },
+    {
+     "state_code": 6,
+     "description": "Delhi"
+    },
+    {
+     "state_code": 7,
+     "description": "Goa"
+    },
+    {
+     "state_code": 8,
+     "description": "Gujarat"
+    },
+    {
+     "state_code": 9,
+     "description": "Haryana"
+    },
+    {
+     "state_code": 10,
+     "description": "Himachal Pradesh"
+    },
+    {
+     "state_code": 11,
+     "description": "Jammu & Kashmir"
+    },
+    {
+     "state_code": 12,
+     "description": "Jharkhand"
+    },
+    {
+     "state_code": 13,
+     "description": "Karnataka"
+    },
+    {
+     "state_code": 14,
+     "description": "Kerala"
+    },
+    {
+     "state_code": 37,
+     "description": "Ladakh"
+    },
+    {
+     "state_code": 35,
+     "description": "Lakshadweep"
+    },
+    {
+     "state_code": 15,
+     "description": "Madhya Pradesh"
+    },
+    {
+     "state_code": 16,
+     "description": "Maharashtra"
+    },
+    {
+     "state_code": 17,
+     "description": "Manipur"
+    },
+    {
+     "state_code": 18,
+     "description": "Meghalaya"
+    },
+    {
+     "state_code": 19,
+     "description": "Mizoram"
+    },
+    {
+     "state_code": 20,
+     "description": "Nagaland"
+    },
+    {
+     "state_code": 21,
+     "description": "Odisha"
+    },
+    {
+     "state_code": 36,
+     "description": "Puducherry"
+    },
+    {
+     "state_code": 22,
+     "description": "Punjab"
+    },
+    {
+     "state_code": 23,
+     "description": "Rajasthan"
+    },
+    {
+     "state_code": 24,
+     "description": "Sikkim"
+    },
+    {
+     "state_code": 25,
+     "description": "Tamil Nadu"
+    },
+    {
+     "state_code": 26,
+     "description": "Telangana"
+    },
+    {
+     "state_code": 27,
+     "description": "Tripura"
+    },
+    {
+     "state_code": 28,
+     "description": "Uttarakhand"
+    },
+    {
+     "state_code": 29,
+     "description": "Uttar Pradesh"
+    },
+    {
+     "state_code": 30,
+     "description": "West Bengal"
+    }
+   ]
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=1&year=PLFS+2025&state_code=99&sector_code=2&gender_code=3&age_code=1&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "state": "All India",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15 years and above",
+    "weekly_status": "CWS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "6.8",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=1&year=PLFS+2025&state_code=13&sector_code=2&gender_code=3&age_code=1&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "state": "Karnataka",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15 years and above",
+    "weekly_status": "CWS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "3.4",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=1&year=PLFS+2025&state_code=99&sector_code=2&gender_code=3&age_code=2&weekly_status_code=1&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "state": "All India",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15-29 years",
+    "weekly_status": "PS+SS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "13.6",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=1&year=PLFS+2025&state_code=13&sector_code=2&gender_code=3&age_code=2&weekly_status_code=1&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "state": "Karnataka",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15-29 years",
+    "weekly_status": "PS+SS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "8.7",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getFilterByIndicatorId?indicator_code=1&frequency_code=1": {
+  "data": {
+   "year": [
+    {
+     "year": "PLFS 2025"
+    },
+    {
+     "year": "PLFS 2024"
+    },
+    {
+     "year": "PLFS 2023"
+    },
+    {
+     "year": "PLFS 2022"
+    },
+    {
+     "year": "2023-24"
+    },
+    {
+     "year": "2022-23"
+    },
+    {
+     "year": "2021-22"
+    },
+    {
+     "year": "2020-21"
+    },
+    {
+     "year": "2019-20"
+    },
+    {
+     "year": "2018-19"
+    },
+    {
+     "year": "2017-18"
+    }
+   ],
+   "state": [
+    {
+     "state_code": 99,
+     "description": "All India"
+    },
+    {
+     "state_code": 31,
+     "description": "Andaman & Nicobar Islands"
+    },
+    {
+     "state_code": 1,
+     "description": "Andhra Pradesh"
+    },
+    {
+     "state_code": 2,
+     "description": "Arunachal Pradesh"
+    },
+    {
+     "state_code": 3,
+     "description": "Assam"
+    },
+    {
+     "state_code": 4,
+     "description": "Bihar"
+    },
+    {
+     "state_code": 32,
+     "description": "Chandigarh"
+    },
+    {
+     "state_code": 5,
+     "description": "Chhattisgarh"
+    },
+    {
+     "state_code": 33,
+     "description": "Dadra & Nagar Haveli"
+    },
+    {
+     "state_code": 38,
+     "description": "Dadra & Nagar Haveli & Daman & Diu"
+    },
+    {
+     "state_code": 34,
+     "description": "Daman & Diu"
+    },
+    {
+     "state_code": 6,
+     "description": "Delhi"
+    },
+    {
+     "state_code": 7,
+     "description": "Goa"
+    },
+    {
+     "state_code": 8,
+     "description": "Gujarat"
+    },
+    {
+     "state_code": 9,
+     "description": "Haryana"
+    },
+    {
+     "state_code": 10,
+     "description": "Himachal Pradesh"
+    },
+    {
+     "state_code": 11,
+     "description": "Jammu & Kashmir"
+    },
+    {
+     "state_code": 12,
+     "description": "Jharkhand"
+    },
+    {
+     "state_code": 13,
+     "description": "Karnataka"
+    },
+    {
+     "state_code": 14,
+     "description": "Kerala"
+    },
+    {
+     "state_code": 37,
+     "description": "Ladakh"
+    },
+    {
+     "state_code": 35,
+     "description": "Lakshadweep"
+    },
+    {
+     "state_code": 15,
+     "description": "Madhya Pradesh"
+    },
+    {
+     "state_code": 16,
+     "description": "Maharashtra"
+    },
+    {
+     "state_code": 17,
+     "description": "Manipur"
+    },
+    {
+     "state_code": 18,
+     "description": "Meghalaya"
+    },
+    {
+     "state_code": 19,
+     "description": "Mizoram"
+    },
+    {
+     "state_code": 20,
+     "description": "Nagaland"
+    },
+    {
+     "state_code": 21,
+     "description": "Odisha"
+    },
+    {
+     "state_code": 36,
+     "description": "Puducherry"
+    },
+    {
+     "state_code": 22,
+     "description": "Punjab"
+    },
+    {
+     "state_code": 23,
+     "description": "Rajasthan"
+    },
+    {
+     "state_code": 24,
+     "description": "Sikkim"
+    },
+    {
+     "state_code": 25,
+     "description": "Tamil Nadu"
+    },
+    {
+     "state_code": 26,
+     "description": "Telangana"
+    },
+    {
+     "state_code": 27,
+     "description": "Tripura"
+    },
+    {
+     "state_code": 28,
+     "description": "Uttarakhand"
+    },
+    {
+     "state_code": 29,
+     "description": "Uttar Pradesh"
+    },
+    {
+     "state_code": 30,
+     "description": "West Bengal"
+    }
+   ]
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=1&year=PLFS+2025&state_code=99&sector_code=2&gender_code=3&age_code=1&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "LFPR (Labour Force Participation Rate, in per cent)",
+    "state": "All India",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15 years and above",
+    "weekly_status": "CWS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "50.8",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=1&year=PLFS+2025&state_code=13&sector_code=2&gender_code=3&age_code=1&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "LFPR (Labour Force Participation Rate, in per cent)",
+    "state": "Karnataka",
+    "gender": "person",
+    "sector": "urban",
+    "AgeGroup": "15 years and above",
+    "weekly_status": "CWS",
+    "religion": null,
+    "socialGroup": null,
+    "General_Education": null,
+    "value": "52.8",
+    "unit": "%"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getFilterByIndicatorId?indicator_code=6&frequency_code=1": {
+  "data": {
+   "year": [
+    {
+     "year": "PLFS 2025"
+    },
+    {
+     "year": "PLFS 2024"
+    },
+    {
+     "year": "PLFS 2023"
+    },
+    {
+     "year": "PLFS 2022"
+    },
+    {
+     "year": "2023-24"
+    },
+    {
+     "year": "2022-23"
+    },
+    {
+     "year": "2021-22"
+    },
+    {
+     "year": "2020-21"
+    },
+    {
+     "year": "2019-20"
+    },
+    {
+     "year": "2018-19"
+    },
+    {
+     "year": "2017-18"
+    }
+   ],
+   "state": [
+    {
+     "state_code": 99,
+     "description": "All India"
+    },
+    {
+     "state_code": 31,
+     "description": "Andaman & Nicobar Islands"
+    },
+    {
+     "state_code": 1,
+     "description": "Andhra Pradesh"
+    },
+    {
+     "state_code": 2,
+     "description": "Arunachal Pradesh"
+    },
+    {
+     "state_code": 3,
+     "description": "Assam"
+    },
+    {
+     "state_code": 4,
+     "description": "Bihar"
+    },
+    {
+     "state_code": 32,
+     "description": "Chandigarh"
+    },
+    {
+     "state_code": 5,
+     "description": "Chhattisgarh"
+    },
+    {
+     "state_code": 33,
+     "description": "Dadra & Nagar Haveli"
+    },
+    {
+     "state_code": 38,
+     "description": "Dadra & Nagar Haveli & Daman & Diu"
+    },
+    {
+     "state_code": 34,
+     "description": "Daman & Diu"
+    },
+    {
+     "state_code": 6,
+     "description": "Delhi"
+    },
+    {
+     "state_code": 7,
+     "description": "Goa"
+    },
+    {
+     "state_code": 8,
+     "description": "Gujarat"
+    },
+    {
+     "state_code": 9,
+     "description": "Haryana"
+    },
+    {
+     "state_code": 10,
+     "description": "Himachal Pradesh"
+    },
+    {
+     "state_code": 11,
+     "description": "Jammu & Kashmir"
+    },
+    {
+     "state_code": 12,
+     "description": "Jharkhand"
+    },
+    {
+     "state_code": 13,
+     "description": "Karnataka"
+    },
+    {
+     "state_code": 14,
+     "description": "Kerala"
+    },
+    {
+     "state_code": 37,
+     "description": "Ladakh"
+    },
+    {
+     "state_code": 35,
+     "description": "Lakshadweep"
+    },
+    {
+     "state_code": 15,
+     "description": "Madhya Pradesh"
+    },
+    {
+     "state_code": 16,
+     "description": "Maharashtra"
+    },
+    {
+     "state_code": 17,
+     "description": "Manipur"
+    },
+    {
+     "state_code": 18,
+     "description": "Meghalaya"
+    },
+    {
+     "state_code": 19,
+     "description": "Mizoram"
+    },
+    {
+     "state_code": 20,
+     "description": "Nagaland"
+    },
+    {
+     "state_code": 21,
+     "description": "Odisha"
+    },
+    {
+     "state_code": 36,
+     "description": "Puducherry"
+    },
+    {
+     "state_code": 22,
+     "description": "Punjab"
+    },
+    {
+     "state_code": 23,
+     "description": "Rajasthan"
+    },
+    {
+     "state_code": 24,
+     "description": "Sikkim"
+    },
+    {
+     "state_code": 25,
+     "description": "Tamil Nadu"
+    },
+    {
+     "state_code": 26,
+     "description": "Telangana"
+    },
+    {
+     "state_code": 27,
+     "description": "Tripura"
+    },
+    {
+     "state_code": 28,
+     "description": "Uttarakhand"
+    },
+    {
+     "state_code": 29,
+     "description": "Uttar Pradesh"
+    },
+    {
+     "state_code": 30,
+     "description": "West Bengal"
+    }
+   ]
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=6&frequency_code=1&year=PLFS+2025&state_code=99&sector_code=2&gender_code=3&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "Average wage/salary earnings (Rs. 0.00) during the preceding calendar month from regular wage/salaried employment",
+    "state": "All India",
+    "gender": "person",
+    "sector": "urban",
+    "value": "26246.82",
+    "unit": "₹"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ },
+ "https://api.mospi.gov.in/api/plfs/getData?indicator_code=6&frequency_code=1&year=PLFS+2025&state_code=13&sector_code=2&gender_code=3&weekly_status_code=2&Format=JSON&limit=10": {
+  "data": [
+   {
+    "year_type": "Calendar Year",
+    "year": "PLFS 2025",
+    "frequency": "Annually",
+    "indicator": "Average wage/salary earnings (Rs. 0.00) during the preceding calendar month from regular wage/salaried employment",
+    "state": "Karnataka",
+    "gender": "person",
+    "sector": "urban",
+    "value": "30470.71",
+    "unit": "₹"
+   }
+  ],
+  "meta_data": {
+   "page": 1,
+   "totalRecords": 1,
+   "totalPages": 1,
+   "recordPerPage": 10
+  },
+  "msg": "Data fetched successfully",
+  "statusCode": true
+ }
+}

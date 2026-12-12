@@ -1,0 +1,11 @@
+Senior Backend Engineer - Payments (Bengaluru, Hybrid)
+Synthetic posting for tests.
+Requirements:
+- 4+ years building backend services in Python or Go
+- Strong PostgreSQL and Redis experience
+- Kafka or another event streaming platform
+- Experience running services on Kubernetes and AWS
+Nice to have:
+- RAG or LLM features in production
+- Terraform
+Notice period: immediate joiners or up to 30 days preferred. Please share current CTC and expected CTC.

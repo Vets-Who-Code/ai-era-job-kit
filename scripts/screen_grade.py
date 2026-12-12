@@ -64,12 +64,18 @@ KNOCKOUTS = [  # [vendor] application questions that screen out before any ranki
     ("location or on-site", re.compile(r"\b(on-?site|in[- ]office|hybrid|relocat\w*|must (?:live|reside)|based in)\b", re.I)),
     ("degree", re.compile(r"\b(bachelor'?s?|master'?s?|ph\.?d|b\.?s\.?|degree)\b", re.I)),
     ("citizenship", re.compile(r"\b(u\.?s\.? citizen(?:ship)?|citizenship)\b", re.I)),
+    # Asked on Indian application forms and in recruiter screens before any ranking [VWC: India recruitment practice]
+    ("notice period", re.compile(r"\b(notice period|immediate joiners?|serving notice|join(?:ing)? within \d+\s*(?:days|weeks))\b", re.I)),
+    ("current or expected CTC", re.compile(r"\b((?:current|expected|present)\s+ctc|ctc\s+expectations?)\b", re.I)),
+    ("service agreement or bond", re.compile(r"\b(service (?:agreement|bond)|employment bond|bond (?:of|for) \d+\s*(?:years?|months?))\b", re.I)),
 ]
 
 FORM_ONLY = re.compile(r"\b(authori[sz]ed to work|work authori[sz]ation|sponsorship|right to work|u\.?s\.? citizen|"
-                       r"background check|drug (?:test|screen)|equal opportunity)\b", re.I)
+                       r"background check|drug (?:test|screen)|equal opportunity|"
+                       r"notice period|immediate joiners?|(?:current|expected) ctc|service (?:agreement|bond))\b", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-PHONE = re.compile(r"(?<![\d-])(?:\+\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{4}(?![\d-])")  # US and international
+PHONE = re.compile(r"(?<![\d-])(?:\+\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{4}(?![\d-])"  # US and international
+                   r"|(?<![\d-])(?:\+?91[\s.-]?|0)?[6-9]\d{4}[\s.-]?\d{5}(?![\d-])")  # Indian mobile, 5-5 grouping: +91 98765 43210
 MONTHS = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
 DATE_RANGE = re.compile(rf"((?:{MONTHS}\s+)?(?:19|20)\d{{2}})\s*(?:-|–|—|to)\s*((?:{MONTHS}\s+)?(?:19|20)\d{{2}}|present|current|now)", re.I)
 # Headings people really use beside the standard four: "Leadership", "Teaching & Publications", "Awards, Certifications & Service"
