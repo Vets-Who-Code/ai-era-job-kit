@@ -1,0 +1,1194 @@
+{
+  "total": 404,
+  "offset": 0,
+  "limit": 10,
+  "text": "frontend engineer",
+  "language": "en",
+  "type": [
+    "occupation"
+  ],
+  "isInScheme": null,
+  "facet": null,
+  "_links": {
+    "self": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20engineer&type=occupation&limit=10&offset=0&full=true&viewObsolete=false&language=en"
+    },
+    "next": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20engineer&type=occupation&limit=10&offset=1&full=true&viewObsolete=false&language=en"
+    }
+  },
+  "_embedded": {
+    "results": [
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+        "title": "instrumentation engineer",
+        "referenceLanguage": [
+          "en"
+        ],
+        "preferredLabel": {
+          "fr": "ingénieur instrumentation/ingénieure instrumentation",
+          "en": "instrumentation engineer"
+        },
+        "alternativeLabel": {
+          "en": [
+            "measurement engineer",
+            "instrumentation engineering consultant",
+            "instrumentation engineer technology engineering expert",
+            "instrumentation engineer technology engineer",
+            "mine instrumentation engineer",
+            "instrumentation engineering adviser",
+            "autonomy engineer",
+            "supervisory control and data acquisition engineer",
+            "instrumentation engineer technology engineering specialist",
+            "instrument engineer",
+            "instrumentation engineer technology engineering adviser",
+            "instrumentation engineer technology engineering consultant",
+            "control and instrumentation engineer",
+            "instrumentation engineering expert",
+            "C&I engineer",
+            "instrumentation engineering specialist"
+          ],
+          "fr": [
+            "ingénieure automatisme-instrumentation",
+            "ingénieur automatisme-instrumentation/ingénieure automatisme-instrumentation",
+            "ingénieure instrumentation",
+            "ingénieure système instrumentation",
+            "ingénieur instrumentation",
+            "ingénieur système instrumentation",
+            "ingénieur système instrumentation/ingénieure système instrumentation",
+            "ingénieur automatisme-instrumentation"
+          ]
+        },
+        "preferredTerm": {
+          "en": {
+            "roles": [
+              "neutral",
+              "male",
+              "standard male",
+              "female",
+              "standard female"
+            ],
+            "label": "instrumentation engineer"
+          },
+          "fr": {
+            "roles": [
+              "neutral"
+            ],
+            "label": "ingénieur instrumentation/ingénieure instrumentation"
+          }
+        },
+        "alternativeTerms": {
+          "en": [
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineer technology engineering specialist"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "measurement engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "autonomy engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineer technology engineering adviser"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "mine instrumentation engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "C&I engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrument engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineering specialist"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "control and instrumentation engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineering consultant"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineer technology engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineer technology engineering expert"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineer technology engineering consultant"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineering adviser"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "instrumentation engineering expert"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "supervisory control and data acquisition engineer"
+            }
+          ],
+          "fr": [
+            {
+              "roles": [
+                "female"
+              ],
+              "label": "ingénieure automatisme-instrumentation"
+            },
+            {
+              "roles": [
+                "male"
+              ],
+              "label": "ingénieur automatisme-instrumentation"
+            },
+            {
+              "roles": [
+                "male",
+                "standard male"
+              ],
+              "label": "ingénieur instrumentation"
+            },
+            {
+              "roles": [
+                "female",
+                "standard female"
+              ],
+              "label": "ingénieure instrumentation"
+            },
+            {
+              "roles": [
+                "female"
+              ],
+              "label": "ingénieure système instrumentation"
+            },
+            {
+              "roles": [
+                "neutral"
+              ],
+              "label": "ingénieur système instrumentation/ingénieure système instrumentation"
+            },
+            {
+              "roles": [
+                "male"
+              ],
+              "label": "ingénieur système instrumentation"
+            },
+            {
+              "roles": [
+                "neutral"
+              ],
+              "label": "ingénieur automatisme-instrumentation/ingénieure automatisme-instrumentation"
+            }
+          ]
+        },
+        "description": {
+          "fr": {
+            "literal": "Les ingénieurs instrumentation/ingénieures instrumentation envisagent et conçoivent les équipements utilisés dans les procédés de fabrication pour contrôler et surveiller divers processus d’ingénierie à distance. Ils/elles conçoivent les équipements destinés à la surveillance de sites de production, tels que les systèmes de fabrication, les utilisations de machines et les procédés de production.",
+            "mimetype": "plain/text"
+          },
+          "en": {
+            "literal": "Instrumentation engineers envision and design equipment used in manufacturing processes for controlling and monitoring various engineering processes remotely. They design equipment for the monitoring of production sites such as manufacturing systems, machinery uses and production processes.",
+            "mimetype": "plain/text"
+          }
+        },
+        "status": "released",
+        "code": "2152.1.3",
+        "codes": [
+          {
+            "datatype": "",
+            "value": "2152.1.3"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+            "title": "instrumentation engineer"
+          },
+          "isInScheme": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/occupations",
+              "title": "ESCO Occupations"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/member-occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/member-occupations",
+              "title": "ESCO member occupations"
+            }
+          ],
+          "regulatedProfessionNote": {
+            "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/esco/regulated-professions/unregulated&language=en",
+            "uri": "http://data.europa.eu/esco/regulated-professions/unregulated",
+            "title": "To see if and how this occupation is regulated in EU Member States, EEA countries or Switzerland please consult the Regulated Professions Database of the Commission. Regulated Professions Database: http://ec.europa.eu/growth/single-market/services/free-movement-professionals/qualifications-recognition_en"
+          },
+          "broaderOccupation": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/4d34a9ee-2653-4da0-bef7-f59294577224&language=en",
+              "uri": "http://data.europa.eu/esco/occupation/4d34a9ee-2653-4da0-bef7-f59294577224",
+              "title": "electronics engineer"
+            }
+          ],
+          "hasEssentialSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/3c333552-8d89-43f5-90bd-856e15bec433&language=en",
+              "uri": "http://data.europa.eu/esco/skill/3c333552-8d89-43f5-90bd-856e15bec433",
+              "title": "design drawings",
+              "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08&language=en",
+              "uri": "http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08",
+              "title": "electronics",
+              "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+            }
+          ],
+          "hasOptionalSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/bacbfc27-4b5d-47de-8bfd-af5fa27562a2&language=en",
+              "uri": "http://data.europa.eu/esco/skill/bacbfc27-4b5d-47de-8bfd-af5fa27562a2",
+              "title": "design prototypes",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/f10142ce-d522-49c3-9fd1-054fb63529d4&language=en",
+              "uri": "http://data.europa.eu/esco/skill/f10142ce-d522-49c3-9fd1-054fb63529d4",
+              "title": "develop test procedures",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            }
+          ],
+          "hasNACECode": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/27&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/27",
+              "title": "27 Manufacture of electrical equipment",
+              "code": "27"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/12&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/12",
+              "title": "12 Manufacture of tobacco products",
+              "code": "12"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/24&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/24",
+              "title": "24 Manufacture of basic metals",
+              "code": "24"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/14&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/14",
+              "title": "14 Manufacture of wearing apparel",
+              "code": "14"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/30&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/30",
+              "title": "30 Manufacture of other transport equipment",
+              "code": "30"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/15&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/15",
+              "title": "15 Manufacture of leather and related products of other materials",
+              "code": "15"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/25&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/25",
+              "title": "25 Manufacture of fabricated metal products, except machinery and equipment",
+              "code": "25"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/21&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/21",
+              "title": "21 Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+              "code": "21"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/17&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/17",
+              "title": "17 Manufacture of paper and paper products",
+              "code": "17"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/22&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/22",
+              "title": "22 Manufacture of rubber and plastic products",
+              "code": "22"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/20&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/20",
+              "title": "20 Manufacture of chemicals and chemical products",
+              "code": "20"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/11&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/11",
+              "title": "11 Manufacture of beverages",
+              "code": "11"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/29&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/29",
+              "title": "29 Manufacture of motor vehicles, trailers and semi-trailers",
+              "code": "29"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/19&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/19",
+              "title": "19 Manufacture of coke and refined petroleum products",
+              "code": "19"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/31&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/31",
+              "title": "31 Manufacture of furniture",
+              "code": "31"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/7112&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/7112",
+              "title": "71.12 Engineering activities and related technical consultancy",
+              "code": "71.12"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/26&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/26",
+              "title": "26 Manufacture of computer, electronic and optical products",
+              "code": "26"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/18&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/18",
+              "title": "18 Printing and reproduction of recorded media",
+              "code": "18"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/32&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/32",
+              "title": "32 Other manufacturing",
+              "code": "32"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/10&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/10",
+              "title": "10 Manufacture of food products",
+              "code": "10"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/23&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/23",
+              "title": "23 Manufacture of other non-metallic mineral products",
+              "code": "23"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/28&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/28",
+              "title": "28 Manufacture of machinery and equipment n.e.c.",
+              "code": "28"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/16&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/16",
+              "title": "16 Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+              "code": "16"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/712&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/712",
+              "title": "71.2 Technical testing and analysis",
+              "code": "71.2"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/13&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/13",
+              "title": "13 Manufacture of textiles",
+              "code": "13"
+            }
+          ]
+        },
+        "_embedded": {}
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d",
+        "title": "electromagnetic engineer",
+        "referenceLanguage": [
+          "en"
+        ],
+        "preferredLabel": {
+          "fr": "ingénieur en électromagnétisme/ingénieure en électromagnétisme",
+          "en": "electromagnetic engineer"
+        },
+        "alternativeLabel": {
+          "en": [
+            "electromagnetic compatibility engineer",
+            "EMC engineer",
+            "electromagnetics engineer",
+            "electromagnetic systems engineer",
+            "electromagnetic engineering expert",
+            "engineer of electromagnetic systems",
+            "engineer in electromagnetic systems design",
+            "engineer in electromagnetic systems",
+            "electro magnetic engineer",
+            "electromagnetic engineering specialist",
+            "electromagnetic engineering consultant",
+            "electromagnetic technology engineering specialist",
+            "electro-magnetics engineer",
+            "engineer specialist in electromagnetics",
+            "electro-magnetic engineer",
+            "electro magnetics engineer",
+            "electromagnetic technology engineering consultant",
+            "engineer in electromagnetic compatibility",
+            "electromagnetic technology engineering expert",
+            "electromagnetic design engineer",
+            "electromagnetic technology engineer",
+            "electromagnetic engineering adviser",
+            "electromagnetic technology engineering adviser"
+          ],
+          "fr": [
+            "ingénieur d’études électromagnétisme",
+            "ingénieure en électromagnétisme",
+            "ingénieur d’études électromagnétisme/ingénieure d’études électromagnétisme",
+            "ingénieure électromagnétisme",
+            "ingénieur électromagnétisme/ingénieure électromagnétisme",
+            "ingénieur électromagnétisme",
+            "ingénieur en électromagnétisme",
+            "ingénieure d’études électromagnétisme"
+          ]
+        },
+        "preferredTerm": {
+          "en": {
+            "roles": [
+              "neutral",
+              "male",
+              "standard male",
+              "female",
+              "standard female"
+            ],
+            "label": "electromagnetic engineer"
+          },
+          "fr": {
+            "roles": [
+              "neutral"
+            ],
+            "label": "ingénieur en électromagnétisme/ingénieure en électromagnétisme"
+          }
+        },
+        "alternativeTerms": {
+          "en": [
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetics engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic technology engineering expert"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic technology engineering adviser"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic engineering adviser"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "engineer in electromagnetic systems"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic technology engineering consultant"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "EMC engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "engineer in electromagnetic systems design"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic engineering expert"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic engineering specialist"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "engineer specialist in electromagnetics"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic design engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electro-magnetic engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic compatibility engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic systems engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electro magnetics engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic technology engineering specialist"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electro-magnetics engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "engineer of electromagnetic systems"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic engineering consultant"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electromagnetic technology engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "electro magnetic engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "engineer in electromagnetic compatibility"
+            }
+          ],
+          "fr": [
+            {
+              "roles": [
+                "neutral"
+              ],
+              "label": "ingénieur d’études électromagnétisme/ingénieure d’études électromagnétisme"
+            },
+            {
+              "roles": [
+                "male",
+                "standard male"
+              ],
+              "label": "ingénieur en électromagnétisme"
+            },
+            {
+              "roles": [
+                "female",
+                "standard female"
+              ],
+              "label": "ingénieure en électromagnétisme"
+            },
+            {
+              "roles": [
+                "male"
+              ],
+              "label": "ingénieur d’études électromagnétisme"
+            },
+            {
+              "roles": [
+                "female"
+              ],
+              "label": "ingénieure d’études électromagnétisme"
+            },
+            {
+              "roles": [
+                "male"
+              ],
+              "label": "ingénieur électromagnétisme"
+            },
+            {
+              "roles": [
+                "female"
+              ],
+              "label": "ingénieure électromagnétisme"
+            },
+            {
+              "roles": [
+                "neutral"
+              ],
+              "label": "ingénieur électromagnétisme/ingénieure électromagnétisme"
+            }
+          ]
+        },
+        "description": {
+          "fr": {
+            "literal": "Les ingénieurs en électromagnétisme/ingénieures en électromagnétisme conçoivent et développent des systèmes, des dispositifs et des composants électromagnétiques tels que les électro-aimants présents dans les haut-parleurs, les serrures électromagnétiques, les aimants présents dans les IRM et les aimants présents dans les moteurs électriques.",
+            "mimetype": "plain/text"
+          },
+          "en": {
+            "literal": "Electromagnetic engineers design and develop electromagnetic systems, devices, and components, such as electromagnets in loudspeakers, electromagnetic locks, conducting magnets in MRI's, and magnets in electric motors.",
+            "mimetype": "plain/text"
+          }
+        },
+        "status": "released",
+        "code": "2151.1.2",
+        "codes": [
+          {
+            "datatype": "",
+            "value": "2151.1.2"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d",
+            "title": "electromagnetic engineer"
+          },
+          "isTopConceptInScheme": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613",
+              "title": "Research occupations"
+            }
+          ],
+          "isInScheme": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613",
+              "title": "Research occupations"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/occupations",
+              "title": "ESCO Occupations"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/member-occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/member-occupations",
+              "title": "ESCO member occupations"
+            }
+          ],
+          "regulatedProfessionNote": {
+            "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/esco/regulated-professions/unregulated&language=en",
+            "uri": "http://data.europa.eu/esco/regulated-professions/unregulated",
+            "title": "To see if and how this occupation is regulated in EU Member States, EEA countries or Switzerland please consult the Regulated Professions Database of the Commission. Regulated Professions Database: http://ec.europa.eu/growth/single-market/services/free-movement-professionals/qualifications-recognition_en"
+          },
+          "broaderOccupation": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/86ca306c-ab99-420a-9e2a-aa73c5c4de22&language=en",
+              "uri": "http://data.europa.eu/esco/occupation/86ca306c-ab99-420a-9e2a-aa73c5c4de22",
+              "title": "electrical engineer"
+            }
+          ],
+          "hasEssentialSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/1cdd0afe-196f-4d8a-924f-4d7473cce3c7&language=en",
+              "uri": "http://data.europa.eu/esco/skill/1cdd0afe-196f-4d8a-924f-4d7473cce3c7",
+              "title": "battery management systems",
+              "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/541561bc-510c-4a99-881c-2d8bf5a85462&language=en",
+              "uri": "http://data.europa.eu/esco/skill/541561bc-510c-4a99-881c-2d8bf5a85462",
+              "title": "use technical drawing software",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            }
+          ],
+          "hasOptionalSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/dc72ad0a-c5dc-4abd-bc0d-ca43e82162e1&language=en",
+              "uri": "http://data.europa.eu/esco/skill/dc72ad0a-c5dc-4abd-bc0d-ca43e82162e1",
+              "title": "build business relationships",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/4f5c1208-62fd-4e5a-a51e-306c06947e11&language=en",
+              "uri": "http://data.europa.eu/esco/skill/4f5c1208-62fd-4e5a-a51e-306c06947e11",
+              "title": "manage findable accessible interoperable and reusable data",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            }
+          ],
+          "hasNACECode": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/7112&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/7112",
+              "title": "71.12 Engineering activities and related technical consultancy",
+              "code": "71.12"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/2931&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/2931",
+              "title": "29.31 Manufacture of electrical and electronic equipment for motor vehicles",
+              "code": "29.31"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/279&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/279",
+              "title": "27.9 Manufacture of other electrical equipment",
+              "code": "27.9"
+            }
+          ]
+        },
+        "_embedded": {}
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2",
+        "title": "transport engineer",
+        "referenceLanguage": [
+          "en"
+        ],
+        "preferredLabel": {
+          "fr": "ingénieur infrastructures de transport/ingénieure infrastructures de transport",
+          "en": "transport engineer"
+        },
+        "alternativeLabel": {
+          "en": [
+            "transportation engineering specialist",
+            "transportation engineering consultant",
+            "transportation project engineer",
+            "transportation infrastructure engineer",
+            "transport infrastructure engineer",
+            "transportation engineering adviser",
+            "traffic engineer",
+            "transport projects engineer",
+            "chartered transport engineer",
+            "roads engineer",
+            "transportation engineer",
+            "transport project engineer",
+            "transportation engineering expert",
+            "highways engineer"
+          ],
+          "fr": [
+            "ingénieure infrastructures de transport",
+            "ingénieur infrastructures de transport"
+          ]
+        },
+        "preferredTerm": {
+          "en": {
+            "roles": [
+              "neutral",
+              "male",
+              "standard male",
+              "female",
+              "standard female"
+            ],
+            "label": "transport engineer"
+          },
+          "fr": {
+            "roles": [
+              "neutral"
+            ],
+            "label": "ingénieur infrastructures de transport/ingénieure infrastructures de transport"
+          }
+        },
+        "alternativeTerms": {
+          "en": [
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "chartered transport engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation engineering specialist"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation engineering adviser"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transport project engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation engineering consultant"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transport infrastructure engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation project engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transport projects engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation engineering expert"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation infrastructure engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "traffic engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "transportation engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "highways engineer"
+            },
+            {
+              "roles": [
+                "neutral",
+                "male",
+                "female"
+              ],
+              "label": "roads engineer"
+            }
+          ],
+          "fr": [
+            {
+              "roles": [
+                "male",
+                "standard male"
+              ],
+              "label": "ingénieur infrastructures de transport"
+            },
+            {
+              "roles": [
+                "female",
+                "standard female"
+              ],
+              "label": "ingénieure infrastructures de transport"
+            }
+          ]
+        },
+        "description": {
+          "fr": {
+            "literal": "Les ingénieurs infrastructures de transport/ingénieures infrastructures de transport conçoivent et définissent les spécifications techniques pour la construction et le développement de routes et d’infrastructures de transport. Ils/elles appliquent des concepts et des connaissances en ingénierie pour développer des modes de transport durables et efficaces, des routes aux canaux, chemins de fer et aéroports.",
+            "mimetype": "plain/text"
+          },
+          "en": {
+            "literal": "Transport engineers design and set the engineering specifications for the construction and development of roadways and transport infrastructure. They apply engineering concepts and knowledge for developing sustainable and efficient modes of transportation ranging from roads to canals, railways, and airports.",
+            "mimetype": "plain/text"
+          }
+        },
+        "status": "released",
+        "code": "2142.1.9",
+        "codes": [
+          {
+            "datatype": "",
+            "value": "2142.1.9"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2",
+            "title": "transport engineer"
+          },
+          "isInScheme": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/occupations",
+              "title": "ESCO Occupations"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/member-occupations&language=en",
+              "uri": "http://data.europa.eu/esco/concept-scheme/member-occupations",
+              "title": "ESCO member occupations"
+            }
+          ],
+          "regulatedProfessionNote": {
+            "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/esco/regulated-professions/unregulated&language=en",
+            "uri": "http://data.europa.eu/esco/regulated-professions/unregulated",
+            "title": "To see if and how this occupation is regulated in EU Member States, EEA countries or Switzerland please consult the Regulated Professions Database of the Commission. Regulated Professions Database: http://ec.europa.eu/growth/single-market/services/free-movement-professionals/qualifications-recognition_en"
+          },
+          "broaderOccupation": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/d7d986e1-7333-431b-9719-0c5c6939e360&language=en",
+              "uri": "http://data.europa.eu/esco/occupation/d7d986e1-7333-431b-9719-0c5c6939e360",
+              "title": "civil engineer"
+            }
+          ],
+          "hasEssentialSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/f54c10e4-630d-4e50-95e9-4e9e268e8f12&language=en",
+              "uri": "http://data.europa.eu/esco/skill/f54c10e4-630d-4e50-95e9-4e9e268e8f12",
+              "title": "approve engineering design",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/72a74f69-5cf1-43c5-99b9-62a444578919&language=en",
+              "uri": "http://data.europa.eu/esco/skill/72a74f69-5cf1-43c5-99b9-62a444578919",
+              "title": "engineering processes",
+              "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+            }
+          ],
+          "hasOptionalSkill": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/d74df140-eb69-43e2-bac9-1cafc824d702&language=en",
+              "uri": "http://data.europa.eu/esco/skill/d74df140-eb69-43e2-bac9-1cafc824d702",
+              "title": "execute feasibility study",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/99095ca0-1218-462d-9e95-79e334ba8b63&language=en",
+              "uri": "http://data.europa.eu/esco/skill/99095ca0-1218-462d-9e95-79e334ba8b63",
+              "title": "analyse transport studies",
+              "skillType": "http://data.europa.eu/esco/skill-type/skill"
+            }
+          ],
+          "hasNACECode": [
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/7112&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/7112",
+              "title": "71.12 Engineering activities and related technical consultancy",
+              "code": "71.12"
+            },
+            {
+              "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/421&language=en",
+              "uri": "http://data.europa.eu/ux2/nace2.1/421",
+              "title": "42.1 Construction of roads and railways",
+              "code": "42.1"
+            }
+          ]
+        },
+        "_embedded": {}
+      }
+    ]
+  }
+}

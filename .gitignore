@@ -32,3 +32,5 @@ Profile.pdf
 # The kit's own templates and test fixtures are not personal data
 !templates/**
 !tests/fixtures/**
+
+.DS_Store

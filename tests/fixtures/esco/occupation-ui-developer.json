@@ -1,0 +1,375 @@
+{
+  "className": "Occupation",
+  "classId": "http://data.europa.eu/esco/model#Occupation",
+  "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+  "title": "user interface developer",
+  "referenceLanguage": [
+    "en"
+  ],
+  "preferredLabel": {
+    "fr": "développeur d’interface utilisateur/développeuse d’interface utilisatrice",
+    "en": "user interface developer"
+  },
+  "alternativeLabel": {
+    "en": [
+      "front end developer",
+      "UI programmer",
+      "user interface developers",
+      "UI developers",
+      "UI developer",
+      "user interface engineer"
+    ],
+    "fr": [
+      "développeuse d'interface utilisatrices",
+      "conceptrice d'interface",
+      "concepteur d'interfaces utilisateurs",
+      "développeur IU",
+      "designer d'interface",
+      "développeuse IU",
+      "développeuse d'interface utilisatrice",
+      "développeur d'interface",
+      "conceptrice d'interface utilisatrices",
+      "développeuse d'interface",
+      "conceptrice d'interfaces utilisatrices",
+      "concepteur d'interface",
+      "développeur d'interface utilisateurs",
+      "concepteur d'interface utilisateurs",
+      "développeur d'interface utilisateur"
+    ]
+  },
+  "preferredTerm": {
+    "fr": {
+      "roles": [
+        "neutral"
+      ],
+      "label": "développeur d’interface utilisateur/développeuse d’interface utilisatrice"
+    },
+    "en": {
+      "roles": [
+        "neutral",
+        "male",
+        "standard male",
+        "female",
+        "standard female"
+      ],
+      "label": "user interface developer"
+    }
+  },
+  "alternativeTerms": {
+    "fr": [
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "développeur d'interface utilisateurs"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "conceptrice d'interface"
+      },
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "développeur IU"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "conceptrice d'interface utilisatrices"
+      },
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "concepteur d'interface utilisateurs"
+      },
+      {
+        "roles": [
+          "female",
+          "standard female"
+        ],
+        "label": "développeuse d'interface utilisatrice"
+      },
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "développeur d'interface"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "développeuse d'interface utilisatrices"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "conceptrice d'interfaces utilisatrices"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "développeuse IU"
+      },
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "concepteur d'interfaces utilisateurs"
+      },
+      {
+        "roles": [
+          "neutral",
+          "male",
+          "female"
+        ],
+        "label": "designer d'interface"
+      },
+      {
+        "roles": [
+          "female"
+        ],
+        "label": "développeuse d'interface"
+      },
+      {
+        "roles": [
+          "male",
+          "standard male"
+        ],
+        "label": "développeur d'interface utilisateur"
+      },
+      {
+        "roles": [
+          "male"
+        ],
+        "label": "concepteur d'interface"
+      }
+    ],
+    "en": [
+      {
+        "roles": [
+          "neutral",
+          "male",
+          "female"
+        ],
+        "label": "user interface engineer"
+      },
+      {
+        "roles": [
+          "neutral"
+        ],
+        "label": "user interface developers"
+      },
+      {
+        "roles": [
+          "neutral",
+          "male",
+          "female"
+        ],
+        "label": "UI developer"
+      },
+      {
+        "roles": [
+          "neutral"
+        ],
+        "label": "UI developers"
+      },
+      {
+        "roles": [
+          "neutral",
+          "male",
+          "female"
+        ],
+        "label": "UI programmer"
+      },
+      {
+        "roles": [
+          "neutral",
+          "male",
+          "female"
+        ],
+        "label": "front end developer"
+      }
+    ]
+  },
+  "description": {
+    "fr": {
+      "literal": "Les développeurs d’interfaces utilisateurs mettent en œuvre, code, documentent et maintiennent l’interface d’un système logiciel en utilisant des technologies de développement de l’amont.",
+      "mimetype": "plain/text"
+    },
+    "en": {
+      "literal": "User interface developers implement, code, document and maintain the interface of a software system by using front-end development technologies.",
+      "mimetype": "plain/text"
+    }
+  },
+  "status": "released",
+  "code": "2512.5",
+  "codes": [
+    {
+      "datatype": "",
+      "value": "2512.5"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c&language=en",
+      "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+      "title": "user interface developer"
+    },
+    "isTopConceptInScheme": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/member-occupations&language=en",
+        "uri": "http://data.europa.eu/esco/concept-scheme/member-occupations",
+        "title": "ESCO member occupations"
+      }
+    ],
+    "isInScheme": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/occupations&language=en",
+        "uri": "http://data.europa.eu/esco/concept-scheme/occupations",
+        "title": "ESCO Occupations"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/taxonomy?uri=http://data.europa.eu/esco/concept-scheme/member-occupations&language=en",
+        "uri": "http://data.europa.eu/esco/concept-scheme/member-occupations",
+        "title": "ESCO member occupations"
+      }
+    ],
+    "regulatedProfessionNote": {
+      "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/esco/regulated-professions/unregulated&language=en",
+      "uri": "http://data.europa.eu/esco/regulated-professions/unregulated",
+      "title": "To see if and how this occupation is regulated in EU Member States, EEA countries or Switzerland please consult the Regulated Professions Database of the Commission. Regulated Professions Database: http://ec.europa.eu/growth/single-market/services/free-movement-professionals/qualifications-recognition_en"
+    },
+    "broaderIscoGroup": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/esco/isco/C2512&language=en",
+        "uri": "http://data.europa.eu/esco/isco/C2512",
+        "title": "Software developers",
+        "code": "2512"
+      }
+    ],
+    "hasEssentialSkill": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794&language=en",
+        "uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+        "title": "style sheet languages",
+        "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28&language=en",
+        "uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+        "title": "web programming",
+        "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e&language=en",
+        "uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+        "title": "design user interface",
+        "skillType": "http://data.europa.eu/esco/skill-type/skill"
+      }
+    ],
+    "hasOptionalSkill": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/401eb8d8-6daa-4f8b-90ad-60afc71eb4f8&language=en",
+        "uri": "http://data.europa.eu/esco/skill/401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+        "title": "Perl",
+        "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7&language=en",
+        "uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "title": "JavaScript",
+        "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/skill?uri=http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777&language=en",
+        "uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "title": "CSS",
+        "skillType": "http://data.europa.eu/esco/skill-type/knowledge"
+      }
+    ],
+    "hasNACECode": [
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/621&language=en",
+        "uri": "http://data.europa.eu/ux2/nace2.1/621",
+        "title": "62.1 Computer programming activities",
+        "code": "62.1"
+      },
+      {
+        "href": "https://ec.europa.eu/esco/api/resource/concept?uri=http://data.europa.eu/ux2/nace2.1/622&language=en",
+        "uri": "http://data.europa.eu/ux2/nace2.1/622",
+        "title": "62.2 Computer consultancy and computer facilities management activities",
+        "code": "62.2"
+      }
+    ]
+  },
+  "_embedded": {
+    "ancestors": [
+      {
+        "title": "user interface developer",
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c"
+          }
+        },
+        "parents": [
+          "http://data.europa.eu/esco/isco/C2512"
+        ]
+      },
+      {
+        "title": "Software developers",
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/isco/C2512&language=en",
+            "uri": "http://data.europa.eu/esco/isco/C2512"
+          }
+        },
+        "parents": [
+          "http://data.europa.eu/esco/isco/C251"
+        ]
+      },
+      {
+        "title": "Software and applications developers and analysts",
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/isco/C251&language=en",
+            "uri": "http://data.europa.eu/esco/isco/C251"
+          }
+        },
+        "parents": [
+          "http://data.europa.eu/esco/isco/C25"
+        ]
+      },
+      {
+        "title": "Information and communications technology professionals",
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/isco/C25&language=en",
+            "uri": "http://data.europa.eu/esco/isco/C25"
+          }
+        },
+        "parents": [
+          "http://data.europa.eu/esco/isco/C2"
+        ]
+      },
+      {
+        "title": "Professionals",
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/isco/C2&language=en",
+            "uri": "http://data.europa.eu/esco/isco/C2"
+          }
+        },
+        "parents": []
+      }
+    ]
+  }
+}

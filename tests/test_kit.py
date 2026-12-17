@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from jobdata import bls, demand, docs, lexicon, onet, postings  # noqa: E402
+from jobdata import bls, demand, docs, esco, lexicon, onet, postings  # noqa: E402
 import friday_setup  # noqa: E402
 import funnel  # noqa: E402
 import sync_check  # noqa: E402
@@ -35,6 +35,246 @@ class TestOnetParse(unittest.TestCase):
         o._cache["Technology Skills.txt"] = onet.parse_tsv((FIX / "technology_skills.tsv").read_text())
         with self.assertRaises(Exception):
             o.technology_skills("99-9999.00")
+
+
+class TestEsco(unittest.TestCase):
+    """ESCO answers are stubbed with trimmed real responses (tests/fixtures/esco)."""
+
+    UI_DEV = "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c"
+
+    def _json(self, name):
+        return json.loads((FIX / "esco" / f"{name}.json").read_text())
+
+    def _search(self, query, fixture):
+        with mock.patch.object(esco, "fetch_json", return_value=self._json(fixture)):
+            return esco.Esco(version="v1.2.1").search(query)
+
+    def _occ(self, title, alts, n):
+        """A minimal search result, for cases the fixtures do not hold."""
+        return {"uri": f"http://data.europa.eu/esco/occupation/test-{n}", "title": title,
+                "alternativeLabel": {"en": alts}}
+
+    def test_search_keeps_named_matches_only(self):
+        # ESCO ranks property developer first; only the occupation that lists the role by name stays
+        hits = self._search("frontend developer", "search-frontend-developer")
+        self.assertEqual([h["code"] for h in hits], [self.UI_DEV])
+        self.assertEqual(hits[0]["title"], "user interface developer")
+        # English only: "designer d'interface" is one of its French labels, never a name here
+        self.assertEqual(self._search("designer d'interface", "search-frontend-developer"), [])
+
+    def test_search_ignores_case_hyphens_and_plural(self):
+        # Local comparison only: the fixture is ESCO's answer to the spaced query.
+        hits = self._search("Front-End Developers", "search-frontend-developer")
+        self.assertEqual([h["code"] for h in hits], [self.UI_DEV])
+
+    def test_search_sends_hyphens_as_spaces(self):
+        # ESCO gets the raw text and can drop a candidate before the local comparison runs,
+        # so the request itself must carry the words, not the hyphenated form.
+        urls = []
+        with mock.patch.object(esco, "fetch_json", side_effect=lambda u: urls.append(u) or {"total": 0}):
+            esco.Esco(version="v1.2.1").search("  Front-End   Developer ")
+        self.assertIn("text=Front+End+Developer&", urls[0])
+
+    def test_search_without_named_match_is_empty(self):
+        # "frontend engineer" only brings back engineering jobs: refuse rather than guess
+        self.assertEqual(self._search("frontend engineer", "search-frontend-engineer"), [])
+
+    def test_search_keeps_punctuation_that_changes_the_role(self):
+        # No other result spells C&I, so the abbreviation rule allows the label and only the
+        # punctuation rule tells "C&I engineer" from "CI engineer"
+        data = {"total": 1, "_embedded": {"results": [
+            self._occ("control and instrumentation engineer", ["C&I engineer"], 1)]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            self.assertEqual(len(esco.Esco().search("C&I engineer")), 1)
+            self.assertEqual(esco.Esco().search("CI engineer"), [])
+
+    def test_abbreviation_counts_when_it_has_one_meaning(self):
+        hits = self._search("UI developer", "search-frontend-developer")
+        self.assertEqual([h["code"] for h in hits], [self.UI_DEV])
+        # "C&I engineer" is a label of instrumentation engineer, whose title does not spell
+        # C&I. No other result spells it either, so the label still names the occupation.
+        hits = self._search("C&I engineer", "search-frontend-engineer")
+        self.assertEqual([h["title"] for h in hits], ["instrumentation engineer"])
+
+    def test_abbreviation_need_not_be_spelled_by_its_own_title(self):
+        # Live (ESCO v1.2.1), "QA engineer" is a label of quality engineer, whose title does
+        # not spell QA. No other result's title spells it, so it names quality engineer.
+        data = {"total": 3, "_embedded": {"results": [
+            self._occ("quality engineer", ["QA engineer", "quality assurance engineer"], 1),
+            self._occ("electronic equipment inspector", ["electronic equipment QA inspector"], 2),
+            self._occ("electrical equipment inspector", ["electrical QA inspector"], 3),
+        ]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            self.assertEqual(esco.Esco().match("QA engineer")["title"], "quality engineer")
+
+    def test_ambiguous_abbreviation_is_refused(self):
+        # Live, "AI engineer" is a label of animal artificial insemination technician only,
+        # while artificial intelligence engineer is ranked next to it. "AI" spells both.
+        data = {"total": 2, "_embedded": {"results": [
+            self._occ("animal artificial insemination technician", ["AI engineer", "artificial inseminator"], 1),
+            self._occ("artificial intelligence engineer", ["machine learning engineer"], 2),
+        ]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            self.assertEqual(esco.Esco().search("AI engineer"), [])
+            hits = esco.Esco().search("machine learning engineer")
+        self.assertEqual([h["title"] for h in hits], ["artificial intelligence engineer"])
+
+    def test_match_returns_the_one_named_occupation(self):
+        with mock.patch.object(esco, "fetch_json", return_value=self._json("search-frontend-developer")):
+            self.assertEqual(esco.Esco().match("frontend developer")["code"], self.UI_DEV)
+
+    def test_match_refuses_a_shared_name(self):
+        # Live, "personal assistant" is a label of three occupations, all scoring 9
+        data = {"total": 3, "_embedded": {"results": [
+            self._occ("medical administrative assistant", ["personal assistant"], 1),
+            self._occ("executive assistant", ["personal assistant", "PA"], 2),
+            self._occ("secretary", ["personal assistant"], 3),
+        ]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            with self.assertRaises(esco.RoleRefused) as ctx:
+                esco.Esco().match("personal assistant")
+        self.assertEqual(ctx.exception.candidates,
+                         ["medical administrative assistant", "executive assistant", "secretary"])
+
+    def test_match_title_beats_labels(self):
+        data = {"total": 2, "_embedded": {"results": [
+            self._occ("office clerk", ["secretary"], 1),
+            self._occ("secretary", ["personal assistant"], 2),
+        ]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            self.assertEqual(esco.Esco().match("secretary")["title"], "secretary")
+
+    def test_refusals_offer_useful_candidates(self):
+        # ESCO's own top titles for "frontend engineer" are instrumentation, transport... engineers
+        def refusal(role, *answers):
+            with mock.patch.object(esco, "fetch_json", side_effect=list(answers)):
+                with self.assertRaises(esco.RoleRefused) as ctx:
+                    esco.Esco().match(role)
+            return str(ctx.exception), ctx.exception.candidates
+
+        # ESCO says developer: the swapped role is searched once and its occupation suggested
+        msg, cands = refusal("frontend engineer", self._json("search-frontend-engineer"),
+                             self._json("search-frontend-developer"))
+        self.assertIn('ESCO names "frontend developer"', msg)
+        self.assertEqual(cands, ["user interface developer"])
+        # an abbreviation with two meanings names both
+        ai = {"total": 2, "_embedded": {"results": [
+            self._occ("animal artificial insemination technician", ["AI engineer"], 1),
+            self._occ("artificial intelligence engineer", ["machine learning engineer"], 2)]}}
+        msg, cands = refusal("AI engineer", ai)
+        self.assertIn("ambiguous", msg)
+        self.assertEqual(cands, ["animal artificial insemination technician", "artificial intelligence engineer"])
+        # otherwise only results sharing a word besides the job noun
+        data = {"total": 2, "_embedded": {"results": [
+            self._occ("nurse", ["data nurse"], 1), self._occ("data scientist", [], 2),
+            self._occ("transport engineer", [], 3)]}}
+        self.assertEqual(refusal("data engineer", data, {"total": 0})[1], ["nurse", "data scientist"])
+
+    def test_search_then_occupation_requests(self):
+        # The default pin is spelled out here on purpose: reading esco.DEFAULT_VERSION
+        # would let a changed default pass.
+        from urllib.parse import parse_qs, urlsplit
+        answers = iter([self._json("search-frontend-developer"), self._json("occupation-ui-developer")])
+        urls = []
+        with mock.patch.dict(esco.os.environ, {}, clear=True), \
+                mock.patch.object(esco, "fetch_json", side_effect=lambda u: urls.append(u) or next(answers)):
+            e = esco.Esco()
+            uri = e.match("frontend developer")["code"]
+            e.title(uri)
+            e.technology_skills(uri)
+        self.assertEqual(len(urls), 2)  # title and skills share the occupation pull
+        search, occupation = (urlsplit(u) for u in urls)
+        self.assertEqual(search.netloc + search.path, "ec.europa.eu/esco/api/search")
+        self.assertEqual(parse_qs(search.query), {
+            "text": ["frontend developer"], "type": ["occupation"], "full": ["true"], "limit": ["10"],
+            "language": ["en"], "selectedVersion": ["v1.2.1"]})
+        self.assertEqual(occupation.netloc + occupation.path, "ec.europa.eu/esco/api/resource/occupation")
+        self.assertEqual(parse_qs(occupation.query), {
+            "uri": [self.UI_DEV], "language": ["en"], "selectedVersion": ["v1.2.1"]})
+
+    def test_version_env_override(self):
+        with mock.patch.dict(esco.os.environ, {"ESCO_VERSION": "v1.1.1"}):
+            self.assertEqual(esco.Esco().version, "v1.1.1")
+
+    def test_empty_version_override_keeps_the_pin(self):
+        # ESCO_VERSION= must not send selectedVersion= (that unpins the data)
+        for blank in ("", "  "):
+            with mock.patch.dict(esco.os.environ, {"ESCO_VERSION": blank}):
+                urls = []
+                with mock.patch.object(esco, "fetch_json", side_effect=lambda u: urls.append(u) or {"total": 0}):
+                    esco.Esco().search("web developer")
+                self.assertIn("selectedVersion=v1.2.1&", urls[0] + "&")
+
+    def test_skills_have_onet_shape_and_no_demand_flags(self):
+        e = esco.Esco(version="v1.2.1")
+        with mock.patch.object(esco, "fetch_json", return_value=self._json("occupation-ui-developer")):
+            self.assertEqual(e.title(self.UI_DEV), "user interface developer")
+            rows = e.technology_skills(self.UI_DEV)
+        self.assertEqual({r["skill"]: r["category"] for r in rows}, {
+            "style sheet languages": "essential knowledge", "web programming": "essential knowledge",
+            "design user interface": "essential skill",
+            "JavaScript": "optional knowledge", "CSS": "optional knowledge", "Perl": "optional knowledge"})
+        for r in rows:  # exact booleans: demand comes from postings, never from ESCO
+            self.assertIs(r["hot"], False)
+            self.assertIs(r["in_demand"], False)
+
+    def test_no_skills_raises(self):
+        e = esco.Esco(version="v1.2.1")
+        e._cache[self.UI_DEV] = {"title": "user interface developer", "_links": {}}
+        with self.assertRaises(esco.FetchError):
+            e.technology_skills(self.UI_DEV)
+
+    def test_unusable_search_answers_stop(self):
+        hit = {"uri": self.UI_DEV, "title": "user interface developer",
+               "alternativeLabel": {"en": ["front end developer"]}}
+        bad_answers = {
+            "error object": {"message": "Internal error"},
+            "hit without uri": {"_embedded": {"results": [dict(hit, uri=None)]}},
+            "hit without title": {"_embedded": {"results": [dict(hit, title=None)]}},
+            "results not a list": {"_embedded": {"results": None}},
+            "not an object": ["user interface developer"],
+            "empty page but total says 12": {"total": 12, "_embedded": {"results": []}},
+            "empty page and no total": {"_embedded": {"results": []}},
+            "short code as uri": {"_embedded": {"results": [dict(hit, uri="2512.3")]}},
+            "skill uri as uri": {"_embedded": {"results": [
+                dict(hit, uri="http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7")]}},
+        }
+        for name, answer in bad_answers.items():
+            with self.subTest(name), mock.patch.object(esco, "fetch_json", return_value=answer):
+                with self.assertRaises(esco.FetchError):
+                    esco.Esco().search("frontend developer")
+
+    def test_empty_search_is_a_refusal_not_an_error(self):
+        for answer in ({"total": 0}, {"total": 0, "_embedded": {"results": []}}):
+            with mock.patch.object(esco, "fetch_json", return_value=answer):
+                self.assertEqual(esco.Esco().search("frontenddeveloper"), [])
+
+    def test_skills_need_an_occupation_uri(self):
+        with mock.patch.object(esco, "fetch_json") as f, self.assertRaises(esco.FetchError):
+            esco.Esco().technology_skills("2512.3")
+        f.assert_not_called()  # refused before any request
+
+    def test_unusable_skill_links_stop(self):
+        for links in ({"hasEssentialSkill": [{"title": None, "skillType": "x/knowledge"}]},
+                      {"hasOptionalSkill": [{"uri": "x"}]},
+                      {"hasEssentialSkill": "JavaScript"}):
+            e = esco.Esco()
+            e._cache[self.UI_DEV] = {"title": "user interface developer", "_links": links}
+            with self.subTest(links=links), self.assertRaises(esco.FetchError):
+                e.technology_skills(self.UI_DEV)
+
+    def test_failed_pull_stops(self):
+        # Search and the occupation download both stop: no remembered data, no guess
+        calls = {"search": lambda e: e.search("web developer"),
+                 "title": lambda e: e.title(self.UI_DEV),
+                 "skills": lambda e: e.technology_skills(self.UI_DEV)}
+        for name, call in calls.items():
+            e = esco.Esco()
+            with self.subTest(name), \
+                    mock.patch.object(esco, "fetch_json", side_effect=esco.FetchError("blocked")):
+                with self.assertRaises(esco.FetchError):
+                    call(e)
+                self.assertEqual(e._cache, {})  # a failed pull is not remembered either
 
 
 class TestBls(unittest.TestCase):
