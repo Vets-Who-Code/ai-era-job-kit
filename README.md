@@ -134,6 +134,16 @@ It prints one line per surface, then the combined report: the total, the machine
 
 **After the first run it's just `python3 $KIT/scripts/score_all.py`**, or `/score-all` in Claude Code. Your answers are saved to `score-all.json` in the folder; pass a flag again to change one. If a live pull fails, that surface is left out and named at the end. An older score is never used in its place. On a shared network, `export GITHUB_TOKEN=$(gh auth token)` first so GitHub's hourly limit doesn't stop you.
 
+## Is the posting still open?
+
+Postings outlive the job, and aggregators copy them. Before you tailor a resume, check each saved link against the company's own careers board:
+
+```
+python3 $KIT/scripts/posting_check.py https://boards.greenhouse.io/acme/jobs/4012345 https://jobs.lever.co/beta/<id>
+```
+
+Greenhouse, Lever and Ashby links are checked live (open or closed). Any other link (LinkedIn, Naukri, Indeed, Dice) is marked "check by hand": find the same role on the company's careers page, and skip it if it isn't there. The kit never scrapes a job site.
+
 ## Quick start: the full chain (in order)
 
 Run these from your work folder (`~/job-search` above), with `scripts/` standing for `$KIT/scripts/`. The score files quote your resume, so they stay outside git too.
@@ -195,7 +205,7 @@ How the ATS works, claim by claim with sources: `references/ats-research.md`. Ne
 ```
 python3 -m unittest discover -s tests -v
 ```
-Offline tests with synthetic fixtures cover parsing, demand ranking, every step of the scoring chain (GitHub is stubbed), both O*NET layouts, the skill matcher's false positives, the screen grade (quote check, letters, parse gate, grader agreement, git refusal), the live-data stop, the funnel tracker and Friday Setup redaction.
+Offline tests with synthetic fixtures cover the posting check, parsing, demand ranking, every step of the scoring chain (GitHub is stubbed), both O*NET layouts, the skill matcher's false positives, the screen grade (quote check, letters, parse gate, grader agreement, git refusal), the live-data stop, the funnel tracker and Friday Setup redaction.
 
 ## Edit the skill vocabulary
 
