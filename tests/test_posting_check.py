@@ -92,6 +92,11 @@ class TestClosedOrNotFound(unittest.TestCase):
         self.assertEqual({r["status"] for r in rows}, {"check by hand"})
         self.assertTrue(all("EU-hosted" in r["detail"] for r in rows))
 
+    def test_ashby_job_ids_compare_without_case(self):
+        board = {"jobs": [{"id": "0b3b6a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b", "title": "Data Engineer"}]}
+        r = postings.check_live("ashby", "gamma", "0B3B6A3E-1C2D-4E5F-8A9B-0C1D2E3F4A5B", get=lambda u: board)
+        self.assertEqual((r["status"], r["title"]), ("open", "Data Engineer"))
+
     def test_cli_reports_board_not_found_separately(self):
         with mock.patch.object(postings, "fetch_json", side_effect=job_404_board("acme")), \
                 contextlib.redirect_stdout(io.StringIO()) as out:

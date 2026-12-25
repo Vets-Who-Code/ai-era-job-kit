@@ -184,7 +184,7 @@ def check_live(kind: str, board: str, job: str, get=None) -> dict:
                 return no_board(url)
             raise
         for j in d.get("jobs", []):
-            if j.get("id") == job:
+            if str(j.get("id", "")).lower() == job.lower():  # IDs are UUIDs: the same in either case
                 return {"status": "open", "title": j.get("title", ""), "updated": j.get("publishedAt", ""), "source": url}
         return gone(url)
     raise ValueError(f"Unknown board type {kind!r}; use greenhouse, lever or ashby")
