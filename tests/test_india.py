@@ -381,6 +381,19 @@ class TestMarketSnapshot(unittest.TestCase):
         self.assertEqual(seam.call_args.args[1], "15-1252.00")
         self.assertIn("| Software Developers | 15-1252.00 | 15.0% | 129.2 | $133,080 |", md)
 
+    def test_out_json_has_one_shape_for_every_market(self):
+        import market_snapshot as ms
+        with mock.patch.object(ms.bls_mod.Bls, "projections", return_value=self.PROJ):
+            _, us, _ = self.run_snapshot([])
+        with mock.patch.object(plfs, "fetch_json", side_effect=recorded_get):
+            _, india, _ = self.run_snapshot(["--market", "in", "--location", "Bangalore"])
+        for data in (us, india):
+            self.assertEqual(set(data), {"market", "roles", "place_context"})
+            self.assertEqual(set(data["roles"][0]), set(us["roles"][0]))
+        self.assertEqual((us["market"], us["place_context"]), ("us", None))
+        self.assertEqual((india["market"], india["place_context"]["kind"]), ("in", "plfs"))
+        self.assertEqual(us["roles"][0]["median_wage"], 133080.0)
+
     def test_outlook_for_resume_reports_is_unchanged(self):
         bls = mock.Mock(projections=mock.Mock(return_value=self.PROJ))
         self.assertEqual(markets.outlook(markets.get("us"), "15-1252.00", bls=bls),

@@ -7,6 +7,7 @@ the build; it doesn't ask you to narrow down to one specialty.
 Examples
   python3 market_snapshot.py --roles "software developer" "web developer"
   python3 market_snapshot.py --codes 15-1252.00 15-1254.00 --postings ./postings --out market-snapshot
+      # writes market-snapshot.md and market-snapshot.json: {"market", "roles", "place_context"}
   python3 market_snapshot.py --find "ai engineer"      # just list matching O*NET occupations
   python3 market_snapshot.py --roles "software developer" --market in --location Bengaluru --postings ./postings
       # India: PLFS state context in place of the BLS columns (PLFS has no per-occupation outlook)
@@ -88,7 +89,6 @@ def main(argv=None) -> int:
                     "given: save 10+ India postings for the role and pass --postings."), "", "| Role | Code | Top skills |", "|---|---|---|"]
         lines += [f"| {L['title']} | {L['onet_code']} | {', '.join(L['top_skills'][:8])} |" for L in roles]
         lines += ["", *plfs_mod.report_lines(ctx)]
-        roles = {"roles": roles, "plfs": ctx}
     else:
         lines = ["# Market snapshot (live O*NET + BLS)", "",
                  f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings", "",
@@ -102,7 +102,9 @@ def main(argv=None) -> int:
         lines.append(f"\n- warning: {w}")
     md = "\n".join(lines)
     if a.out:
-        pathlib.Path(a.out + ".json").write_text(json.dumps(roles, indent=2))
+        # one shape for every market: place_context is the PLFS block for India, null where the outlook is per role
+        snapshot = {"market": market.code, "roles": roles, "place_context": ctx}
+        pathlib.Path(a.out + ".json").write_text(json.dumps(snapshot, indent=2))
         pathlib.Path(a.out + ".md").write_text(md)
     print(md)
     return 0
