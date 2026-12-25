@@ -360,7 +360,7 @@ def main(argv=None) -> int:
         ap.error("give --onet or --role")
     try:  # check the market and place before any file is read or any pull is made
         market = markets_mod.get(a.market)
-        if a.location and not market.needs_location:
+        if a.location and not market.takes_location:
             raise ValueError(f"--location is only used with --market in (this run is --market {market.code})")
         if a.location:
             regions.resolve(a.location)

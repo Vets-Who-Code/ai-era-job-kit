@@ -26,7 +26,7 @@ class Market:
     skills_source: str
     outlook_source: str
     offer_template: str
-    needs_location: bool = False
+    takes_location: bool = False
 
 
 MARKETS = {
@@ -34,7 +34,7 @@ MARKETS = {
                  "templates/offer-matrix.md"),
     "in": Market("in", "India", "O*NET Technology Skills (a US taxonomy), ranked by your saved India postings",
                  "MoSPI PLFS (state and all-India labour-market context)", "templates/offer-matrix-in.md",
-                 needs_location=True),
+                 takes_location=True),
 }
 ALIASES = {"usa": "us", "united states": "us", "india": "in", "ind": "in"}
 
