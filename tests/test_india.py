@@ -142,6 +142,19 @@ class TestPlfs(unittest.TestCase):
         self.assertEqual(earn["unit"], "₹")
         self.assertGreater(earn["value"], 0)
 
+    def test_columns_are_labelled_with_the_state_asked_for(self):
+        for change in (lambda row: row.pop("state", None), lambda row: row.update(state="Somewhere else")):
+            def get(url, change=change):
+                d = recorded_get(url)
+                if "getData" in url:  # every row, All India included
+                    for row in d.get("data") or []:
+                        change(row)
+                return d
+            with mock.patch.object(plfs, "fetch_json", side_effect=get):
+                ctx = plfs.Plfs().context(["Karnataka"])
+            self.assertEqual(list(dict.fromkeys(r["geo"] for r in ctx["rows"])), ["All India", "Karnataka"])
+            self.assertIn("| Measure | All India | Karnataka | Period |", plfs.report_lines(ctx))
+
     def test_state_codes_come_from_the_api_by_name(self):
         self.assertEqual(self.p.state_code(plfs.UR, "karnataka"), (13, "Karnataka"))  # PLFS's code, not the Census one (29)
         with self.assertRaises(ValueError):

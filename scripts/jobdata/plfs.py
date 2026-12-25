@@ -114,10 +114,12 @@ class Plfs:
         rows = []
         for label, ind, extra in MEASURES:
             year = self.latest_year(ind)
-            geos = [(ALL_INDIA, "All India")] + [self.state_code(ind, s) for s in states]
-            for code, _ in geos:
+            # each column is labelled with the place that was asked for, not with the name the response carries
+            geos = [(ALL_INDIA, "All India")] + [(self.state_code(ind, s)[0], s) for s in states]
+            for code, geo in geos:
                 r = self.value(ind, year, code, **COMMON, **extra)
-                rows.append({"measure": label, "status": STATUS[extra["weekly_status_code"]], **r})
+                rows.append({"measure": label, "status": STATUS[extra["weekly_status_code"]], **r,
+                             "geo": geo, "api_geo": r["geo"]})
         return {
             "source": "MoSPI, Periodic Labour Force Survey (PLFS), annual estimates, live API",
             "portal": PORTAL,
