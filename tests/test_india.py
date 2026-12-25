@@ -308,6 +308,44 @@ class TestScoreAllMarket(unittest.TestCase):
             self.assertEqual(argv[argv.index("--market") + 1], "in")
             self.assertEqual(argv[argv.index("--location") + 1], "Pune")
 
+    def runs(self, *argvs):
+        """Run score_all once per argv in one folder. Returns (exit codes, step-1 argvs, saved settings)."""
+        import score_all as sa
+        seen, codes = [], []
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(FIX / "india_resume.txt", d)
+            with mock.patch.object(sa.resume_score, "main", side_effect=lambda argv: seen.append(argv) or 2), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                for argv in argvs:
+                    codes.append(sa.main(["--dir", d, *argv]))
+            path = pathlib.Path(d) / sa.SAVED
+            saved = json.loads(path.read_text()) if path.exists() else None
+        return codes, seen, saved
+
+    FIRST = ["--resume", "india_resume.txt", "--role", "software developer", "--market", "in", "--location", "Bangalore"]
+
+    def test_switching_back_to_us_drops_the_saved_location(self):
+        codes, seen, saved = self.runs(self.FIRST, ["--market", "us"], [])
+        self.assertEqual((saved["market"], "location" in saved), ("us", False))
+        for argv in seen[1:]:  # the US runs and the remembered run after them
+            self.assertEqual(argv[argv.index("--market") + 1], "us")
+            self.assertNotIn("--location", argv)
+
+    def test_the_same_market_again_keeps_the_location(self):
+        _, seen, saved = self.runs(self.FIRST, ["--market", "india"])
+        self.assertEqual((saved["market"], saved["location"]), ("in", "Bangalore"))
+        self.assertEqual(seen[1][seen[1].index("--location") + 1], "Bangalore")
+
+    def test_an_unknown_market_is_refused_and_not_saved(self):
+        codes, seen, saved = self.runs(self.FIRST, ["--market", "uk"])
+        self.assertEqual(codes[1], 2)
+        self.assertEqual(len(seen), 1)  # the refused run never reached step 1
+        self.assertEqual((saved["market"], saved["location"]), ("in", "Bangalore"))
+
+    def test_an_unknown_market_on_the_first_run_writes_nothing(self):
+        codes, seen, saved = self.runs(["--resume", "india_resume.txt", "--role", "software developer", "--market", "xx"])
+        self.assertEqual((codes, seen, saved), ([2], [], None))
+
 
 if __name__ == "__main__":
     unittest.main()
