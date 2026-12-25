@@ -13,7 +13,7 @@ salary-structure annexure: it lists each component.
 | Retention bonus (paid when?) | | | |
 | ESOPs / RSUs (grant value, vesting schedule, cliff; ESOPs are worth nothing until a liquidity event) | | | |
 | Employer PF contribution (counted inside CTC?) | | | |
-| Gratuity (counted inside CTC? paid only after 5 years) | | | |
+| Gratuity (counted inside CTC? Permanent staff: after 5 years of continuous service. Fixed-term staff: pro rata after 1 year) [vendor] | | | |
 | Insurance (health cover for whom; counted inside CTC?) | | | |
 | Monthly in-hand (ask HR for a sample payslip; don't compute it from CTC) | | | |
 | Contract rate (₹ per month or per day), contract length, conversion terms | | | |

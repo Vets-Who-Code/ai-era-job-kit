@@ -43,6 +43,12 @@ the same data. The MCP server is the better tool for exploring MoSPI data in con
 | Dice | Reported to run a public MCP server (https://mcp.dice.com/mcp); not verified here, and its listings are mostly US | A question for a later US change, not India |
 | NSQF / National Qualifications Register, Skill India Digital Hub | Not yet checked | Later |
 
+## Offer template (`templates/offer-matrix-in.md`)
+
+| Claim | Source | What it says |
+|---|---|---|
+| Gratuity: 5 years of continuous service, except fixed-term staff, who get it pro rata after 1 year | Code on Social Security, 2020, Section 53, as described in PIB Backgrounder *Code on Social Security, 2020: Towards Universal and Inclusive Social Protection* (22 Nov 2025) https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192795 | "Under Section 53 of the code, the Government has redcued the eligibility requirement for gratuity for Fixed Term Employees (FTEs) from five years to one year. In case where the employee completes one year of continuous service, gratuity shall be applicable on proportionate basis." (spelling as published). Read 2026-12-25 |
+
 ## Posting freshness
 
 A posting on a job site can outlive the role. `scripts/posting_check.py` asks the company's own Greenhouse, Lever or Ashby
