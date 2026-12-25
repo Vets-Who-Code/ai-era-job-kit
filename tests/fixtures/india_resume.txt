@@ -1,0 +1,32 @@
+Ananya Rao
+Bengaluru, Karnataka | +91 98765 43210 | ananya.rao@example.com | github.com/ananya-example
+
+Summary
+Backend engineer with 4 years building Python and Go services for fintech payments at scale.
+
+Experience
+Software Engineer II, Northwind Payments, Bengaluru, Jun 2023 - Present
+- Built a UPI reconciliation service in Python and PostgreSQL that settles 2,000,000 transactions a day.
+- Cut p99 API latency 38% by moving hot reads to Redis and adding Kafka consumers for retries.
+- Led the move of 14 services to Kubernetes on AWS with Terraform and GitHub Actions CI/CD.
+Software Engineer, Contoso Labs, Hyderabad, Jul 2021 - May 2023
+- Wrote REST APIs in Go for a lending platform serving 300,000 users.
+- Added integration tests with pytest that raised coverage from 41% to 78%.
+
+Projects
+Ledger RAG assistant: a retrieval-augmented search over 12,000 policy documents using pgvector and the OpenAI API.
+
+Education
+B.Tech, Computer Science, Example Institute of Technology, 2017 - 2021, CGPA 8.4/10
+
+Skills
+Python, Go, PostgreSQL, Redis, Kafka, Docker, Kubernetes, AWS, Terraform, LLMs, RAG
+
+Personal Details
+Date of Birth: 01/01/1999
+Father's Name: Example Rao
+Marital Status: Single
+Notice period: 30 days
+
+Declaration
+I hereby declare that the above information is true to the best of my knowledge.

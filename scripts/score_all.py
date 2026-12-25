@@ -42,9 +42,11 @@ import portfolio_audit  # noqa: E402
 import resume_score  # noqa: E402
 import scorecard  # noqa: E402
 import screen_grade as sg  # noqa: E402
+from jobdata import markets as markets_mod  # noqa: E402
 
 SAVED = "score-all.json"
-KEYS = ("resume", "role", "onet", "postings", "linkedin", "github", "repos", "url", "portfolio", "checklist", "allow_repo")
+KEYS = ("resume", "role", "onet", "postings", "linkedin", "github", "repos", "url", "portfolio", "checklist", "allow_repo",
+        "market", "location")
 NAME = {"resume": "Resume", "linkedin": "LinkedIn", "github": "GitHub", "portfolio": "Portfolio"}
 
 
@@ -56,12 +58,22 @@ def quiet(fn, argv: list[str]) -> tuple[int, str]:
     return code, buf.getvalue()
 
 
+def saved_market(s: dict) -> str | None:
+    """The market code the saved settings run under; None if what was saved isn't a market."""
+    try:
+        return markets_mod.get(s.get("market")).code
+    except ValueError:
+        return None
+
+
 def settings(a: argparse.Namespace, folder: pathlib.Path) -> dict:
     saved = folder / SAVED
     s = json.loads(saved.read_text()) if saved.exists() else {}
     given = {k: getattr(a, k) for k in KEYS if getattr(a, k)}
     if "role" in given or "onet" in given:  # a new lane replaces the saved one, whichever way it was named
         s.pop("role", None), s.pop("onet", None)
+    if "market" in given and given["market"] != saved_market(s) and "location" not in given:
+        s.pop("location", None)  # a place picked for one market doesn't carry over to another
     s.update(given)
     if "checklist" not in s and (folder / "checklist.json").exists():
         s["checklist"] = "checklist.json"
@@ -80,7 +92,8 @@ def run(s: dict, folder: pathlib.Path) -> int:
 
     lane = ["--onet", s["onet"]] if s.get("onet") else ["--role", s["role"]]
     allow = ["--allow-repo"] if s.get("allow_repo") else []
-    code, text = quiet(resume_score.main, ["--resume", at(s["resume"]), *lane, *opt("--postings", "postings"), *allow,
+    where = [*(["--market", s["market"]] if s.get("market") else []), *(["--location", s["location"]] if s.get("location") else [])]
+    code, text = quiet(resume_score.main, ["--resume", at(s["resume"]), *lane, *opt("--postings", "postings"), *allow, *where,
                                            "--json", out("resume-score.json"), "--md", out("resume-score.md")])
     if code == 1:  # read, but no score: the parse gate. The report says what to fix.
         print(text)
@@ -146,11 +159,19 @@ def main(argv=None) -> int:
     ap.add_argument("--checklist", help="the portfolio judgment pass (the portfolio-scorer skill writes it)")
     ap.add_argument("--allow-repo", action="store_true",
                     help="allow a work folder inside a private git repository (remembered for later runs)")
+    ap.add_argument("--market", help="job market: us (default) or in (India). Remembered for later runs")
+    ap.add_argument("--location", help="--market in: city, region or state, e.g. Bengaluru. Remembered for later runs")
     a = ap.parse_args(argv)
     folder = pathlib.Path(a.dir).expanduser().resolve()
     if not folder.is_dir():
         print(f"REFUSED: folder not found: {folder}", file=sys.stderr)
         return 2
+    if a.market:  # check it before it's saved, so a typo can't stick to every later run
+        try:
+            a.market = markets_mod.get(a.market).code
+        except ValueError as e:
+            print(f"REFUSED: {e}", file=sys.stderr)
+            return 2
     try:
         s = settings(a, folder)
     except ValueError as e:

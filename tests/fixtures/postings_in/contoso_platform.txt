@@ -1,0 +1,10 @@
+Platform Engineer (Pune / Remote)
+Synthetic posting for tests.
+What you'll need:
+- Python and Go
+- Docker and Kubernetes
+- CI/CD with GitHub Actions
+- AWS or Google Cloud
+Bonus:
+- LLMs and RAG pipelines
+A service agreement of 1 year applies to campus hires.

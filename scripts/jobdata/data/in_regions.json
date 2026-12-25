@@ -1,0 +1,345 @@
+{
+  "_about": "India locations for --market in. Cities map to the state or union territory PLFS reports on; PLFS has no city or district figures. State names are spelled as the PLFS filter API spells them (checked live, Dec 2026). Codes are not stored here: PLFS numbers states its own way, so they are looked up by name on every run. Edit freely; it is plain data.",
+  "states": [
+    "Andaman & Nicobar Islands",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Dadra & Nagar Haveli & Daman & Diu",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu & Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Ladakh",
+    "Lakshadweep",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+  ],
+  "state_aliases": {
+    "Delhi": [
+      "new delhi",
+      "nct of delhi",
+      "national capital territory of delhi"
+    ],
+    "Odisha": [
+      "orissa"
+    ],
+    "Puducherry": [
+      "pondicherry"
+    ],
+    "Uttarakhand": [
+      "uttaranchal"
+    ]
+  },
+  "cities": [
+    {
+      "name": "Mumbai",
+      "aliases": [
+        "bombay",
+        "bkc",
+        "andheri",
+        "powai"
+      ],
+      "state": "Maharashtra",
+      "region": "Mumbai Metropolitan Region"
+    },
+    {
+      "name": "Navi Mumbai",
+      "aliases": [
+        "new bombay",
+        "vashi",
+        "airoli"
+      ],
+      "state": "Maharashtra",
+      "region": "Mumbai Metropolitan Region"
+    },
+    {
+      "name": "Thane",
+      "aliases": [],
+      "state": "Maharashtra",
+      "region": "Mumbai Metropolitan Region"
+    },
+    {
+      "name": "Pune",
+      "aliases": [
+        "poona",
+        "hinjewadi",
+        "pimpri-chinchwad",
+        "pimpri chinchwad",
+        "kharadi"
+      ],
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Nagpur",
+      "aliases": [],
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Bengaluru",
+      "aliases": [
+        "bangalore",
+        "blr",
+        "whitefield",
+        "electronic city"
+      ],
+      "state": "Karnataka"
+    },
+    {
+      "name": "Mysuru",
+      "aliases": [
+        "mysore"
+      ],
+      "state": "Karnataka"
+    },
+    {
+      "name": "Mangaluru",
+      "aliases": [
+        "mangalore"
+      ],
+      "state": "Karnataka"
+    },
+    {
+      "name": "Hyderabad",
+      "aliases": [
+        "secunderabad",
+        "hitec city",
+        "hitech city",
+        "gachibowli",
+        "cyberabad"
+      ],
+      "state": "Telangana"
+    },
+    {
+      "name": "Chennai",
+      "aliases": [
+        "madras"
+      ],
+      "state": "Tamil Nadu"
+    },
+    {
+      "name": "Coimbatore",
+      "aliases": [
+        "kovai"
+      ],
+      "state": "Tamil Nadu"
+    },
+    {
+      "name": "Madurai",
+      "aliases": [],
+      "state": "Tamil Nadu"
+    },
+    {
+      "name": "Delhi",
+      "aliases": [
+        "new delhi"
+      ],
+      "state": "Delhi",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Gurugram",
+      "aliases": [
+        "gurgaon",
+        "cyber city"
+      ],
+      "state": "Haryana",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Faridabad",
+      "aliases": [],
+      "state": "Haryana",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Noida",
+      "aliases": [
+        "gautam buddh nagar"
+      ],
+      "state": "Uttar Pradesh",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Greater Noida",
+      "aliases": [],
+      "state": "Uttar Pradesh",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Ghaziabad",
+      "aliases": [],
+      "state": "Uttar Pradesh",
+      "region": "Delhi NCR"
+    },
+    {
+      "name": "Lucknow",
+      "aliases": [],
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Kolkata",
+      "aliases": [
+        "calcutta",
+        "salt lake",
+        "new town",
+        "rajarhat"
+      ],
+      "state": "West Bengal"
+    },
+    {
+      "name": "Ahmedabad",
+      "aliases": [
+        "amdavad"
+      ],
+      "state": "Gujarat"
+    },
+    {
+      "name": "Gandhinagar",
+      "aliases": [
+        "gift city"
+      ],
+      "state": "Gujarat"
+    },
+    {
+      "name": "Surat",
+      "aliases": [],
+      "state": "Gujarat"
+    },
+    {
+      "name": "Vadodara",
+      "aliases": [
+        "baroda"
+      ],
+      "state": "Gujarat"
+    },
+    {
+      "name": "Kochi",
+      "aliases": [
+        "cochin",
+        "ernakulam",
+        "kakkanad"
+      ],
+      "state": "Kerala"
+    },
+    {
+      "name": "Thiruvananthapuram",
+      "aliases": [
+        "trivandrum",
+        "technopark"
+      ],
+      "state": "Kerala"
+    },
+    {
+      "name": "Jaipur",
+      "aliases": [],
+      "state": "Rajasthan"
+    },
+    {
+      "name": "Indore",
+      "aliases": [],
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Bhopal",
+      "aliases": [],
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Chandigarh",
+      "aliases": [],
+      "state": "Chandigarh",
+      "region": "Chandigarh Tricity"
+    },
+    {
+      "name": "Mohali",
+      "aliases": [
+        "sas nagar",
+        "sahibzada ajit singh nagar"
+      ],
+      "state": "Punjab",
+      "region": "Chandigarh Tricity"
+    },
+    {
+      "name": "Panchkula",
+      "aliases": [],
+      "state": "Haryana",
+      "region": "Chandigarh Tricity"
+    },
+    {
+      "name": "Bhubaneswar",
+      "aliases": [
+        "bhubaneshwar"
+      ],
+      "state": "Odisha"
+    },
+    {
+      "name": "Visakhapatnam",
+      "aliases": [
+        "vizag",
+        "vishakhapatnam"
+      ],
+      "state": "Andhra Pradesh"
+    },
+    {
+      "name": "Vijayawada",
+      "aliases": [],
+      "state": "Andhra Pradesh"
+    }
+  ],
+  "region_aliases": {
+    "Delhi NCR": [
+      "ncr",
+      "delhi ncr",
+      "delhi-ncr",
+      "national capital region"
+    ],
+    "Mumbai Metropolitan Region": [
+      "mmr",
+      "mumbai metropolitan region",
+      "greater mumbai"
+    ],
+    "Chandigarh Tricity": [
+      "tricity",
+      "chandigarh tricity"
+    ]
+  },
+  "remote_terms": [
+    "remote",
+    "work from home",
+    "wfh",
+    "fully remote",
+    "remote first"
+  ],
+  "nationwide_terms": [
+    "india",
+    "pan india",
+    "pan-india",
+    "anywhere in india",
+    "all india",
+    "multiple locations"
+  ]
+}
