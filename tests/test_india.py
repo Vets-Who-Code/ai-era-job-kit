@@ -344,6 +344,49 @@ class TestResumeScoreCli(unittest.TestCase):
         self.assertIn("BLS outlook (live)", out)
 
 
+class TestMarketSnapshot(unittest.TestCase):
+    """market_snapshot.py gets its outlook through jobdata/markets.py, like resume_score.py."""
+
+    PROJ = {"growth_pct_10yr": 15.0, "annual_openings_thousands": 129.2, "median_wage": 133080.0, "source": "fixture"}
+
+    def run_snapshot(self, args):
+        import market_snapshot as ms
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "snap"
+            buf = io.StringIO()
+            with mock.patch.object(ms.onet_mod, "Onet", FakeOnet), contextlib.redirect_stdout(buf), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                code = ms.main(["--roles", "software developer", "--out", str(out), *args])
+            data = json.loads(out.with_suffix(".json").read_text()) if out.with_suffix(".json").exists() else None
+        return code, data, buf.getvalue()
+
+    def test_india_snapshot_uses_place_context_and_never_bls(self):
+        import market_snapshot as ms
+        with mock.patch.object(ms.bls_mod.Bls, "projections", side_effect=AssertionError("BLS called in India mode")), \
+                mock.patch.object(plfs, "fetch_json", side_effect=recorded_get), \
+                mock.patch.object(markets, "place_context", wraps=markets.place_context) as seam:
+            code, _, md = self.run_snapshot(["--market", "in", "--location", "Bangalore"])
+        self.assertEqual(code, 0)
+        self.assertEqual(seam.call_args.args[1], "Bangalore")
+        self.assertIn("Market snapshot, India", md)
+        self.assertIn("Karnataka", md)
+
+    def test_us_snapshot_uses_role_outlook_and_never_plfs(self):
+        import market_snapshot as ms
+        with mock.patch.object(ms.bls_mod.Bls, "projections", return_value=self.PROJ), \
+                mock.patch.object(plfs, "fetch_json", side_effect=AssertionError("PLFS called in US mode")), \
+                mock.patch.object(markets, "role_outlook", wraps=markets.role_outlook) as seam:
+            code, _, md = self.run_snapshot([])
+        self.assertEqual(code, 0)
+        self.assertEqual(seam.call_args.args[1], "15-1252.00")
+        self.assertIn("| Software Developers | 15-1252.00 | 15.0% | 129.2 | $133,080 |", md)
+
+    def test_outlook_for_resume_reports_is_unchanged(self):
+        bls = mock.Mock(projections=mock.Mock(return_value=self.PROJ))
+        self.assertEqual(markets.outlook(markets.get("us"), "15-1252.00", bls=bls),
+                         {"growth_pct_10yr": 15.0, "annual_openings_thousands": 129.2, "source": "fixture"})
+
+
 class TestScoreAllMarket(unittest.TestCase):
     def test_market_and_location_are_saved_and_passed_to_step_1(self):
         import score_all as sa

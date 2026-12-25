@@ -61,23 +61,45 @@ def place(market: Market, location: str | None) -> dict | None:
     return regions.resolve(location)
 
 
-def outlook(market: Market, onet_code: str, location: str | None = None, *, bls=None, plfs=None) -> dict:
-    """The outlook block for a report. Raises FetchError when the live pull fails, like every source in the kit.
+def role_outlook(market: Market, onet_code: str, *, bls=None) -> dict | None:
+    """The occupation's own outlook, or None where the market's official source has none.
 
-    us: BLS 10-year growth and openings for the occupation (unchanged from before markets existed).
-    in: PLFS unemployment, participation and earnings for all of India plus the state(s) of `location`.
-        PLFS has no occupation-level outlook, so this is context for the place, not a forecast for the role.
+    us: the BLS Employment Projections row (10-year growth, annual openings, median wage, source).
+    in: None. PLFS has no occupation-level outlook; see place_context().
+    Raises FetchError when the live pull fails.
     """
     if market.code == "us":
         from . import bls as bls_mod
-        o = (bls or bls_mod.Bls()).projections(onet_code)
-        return {"growth_pct_10yr": o.get("growth_pct_10yr"),
-                "annual_openings_thousands": o.get("annual_openings_thousands"), "source": o.get("source")}
+        return (bls or bls_mod.Bls()).projections(onet_code)
+    if market.code == "in":
+        return None
+    raise ValueError(f"No outlook source for market {market.code!r}")
+
+
+def place_context(market: Market, location: str | None = None, *, plfs=None) -> dict | None:
+    """Labour-market context for a place, or None where the market's outlook is per occupation (us).
+
+    in: PLFS unemployment, participation and earnings for all of India plus the state(s) of `location`.
+        Context for the place, not a forecast for the role. Raises FetchError when the live pull fails.
+    """
+    if market.code == "us":
+        return None
     if market.code == "in":
         from . import plfs as plfs_mod
-        from . import regions
-        place = regions.resolve(location) if location else {"input": None, "city": None, "region": None,
-                                                              "states": [], "remote": False}
-        ctx = (plfs or plfs_mod.Plfs()).context(place["states"])
-        return {"kind": "plfs", "location": place, **ctx}
+        where = place(market, location) or {"input": None, "city": None, "region": None, "states": [], "remote": False}
+        ctx = (plfs or plfs_mod.Plfs()).context(where["states"])
+        return {"kind": "plfs", "location": where, **ctx}
     raise ValueError(f"No outlook source for market {market.code!r}")
+
+
+def outlook(market: Market, onet_code: str, location: str | None = None, *, bls=None, plfs=None) -> dict:
+    """The outlook block for a resume report: the role's outlook where the market has one, else the place's context.
+
+    us: BLS 10-year growth and openings for the occupation (unchanged from before markets existed).
+    in: the PLFS block from place_context().
+    """
+    o = role_outlook(market, onet_code, bls=bls)
+    if o is not None:
+        return {"growth_pct_10yr": o.get("growth_pct_10yr"),
+                "annual_openings_thousands": o.get("annual_openings_thousands"), "source": o.get("source")}
+    return place_context(market, location, plfs=plfs)

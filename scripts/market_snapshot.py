@@ -40,10 +40,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         market = markets_mod.get(a.market)
-        place = markets_mod.place(market, a.location)
+        markets_mod.place(market, a.location)
     except ValueError as e:
         ap.error(str(e))
-    india = market.code == "in"
 
     try:
         on = onet_mod.Onet()
@@ -61,12 +60,12 @@ def main(argv=None) -> int:
         if not codes:
             ap.error("give --roles or --codes")
         posts, warn = post_mod.gather(a.postings, a.boards, a.role_filter)
-        b = None if india else bls_mod.Bls()
+        b = bls_mod.Bls()  # pulls nothing until a market asks it for a role's outlook
         roles = []
         for c in dict.fromkeys(codes):
             tech = on.technology_skills(c)
             demand, _ = dm.build_demand(tech, posts, top=12)
-            o = {} if india else b.projections(c)
+            o = markets_mod.role_outlook(market, c, bls=b) or {}
             roles.append({
                 "onet_code": c, "title": on.title(c),
                 "growth_pct_10yr": o.get("growth_pct_10yr"),
@@ -76,13 +75,14 @@ def main(argv=None) -> int:
                 "top_skills": [d.skill for d in demand],
                 "onet_url": onet_mod.ONLINE_SUMMARY.format(code=c),
             })
-        ctx = plfs_mod.Plfs().context(place["states"] if place else []) if india else None
+        ctx = markets_mod.place_context(market, a.location)  # None where the outlook is per role
     except FetchError as e:
         print(f"STOPPED: {e}", file=sys.stderr)
         return 3
 
-    if india:
-        lines = ["# Market snapshot, India (live O*NET skills + PLFS context)", "",
+    by_place = ctx is not None
+    if by_place:
+        lines = [f"# Market snapshot, {market.name} (live O*NET skills + PLFS context)", "",
                  f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings. Skills basis: "
                  + (f"{market.skills_source}." if posts else "O*NET's US flags only, because no India postings were "
                     "given: save 10+ India postings for the role and pass --postings."), "", "| Role | Code | Top skills |", "|---|---|---|"]
@@ -94,7 +94,7 @@ def main(argv=None) -> int:
                  f"O*NET release {on.version.replace('_', '.')} · {len(posts)} postings", "",
                  "| Role | Code | 10-yr growth | Openings / yr (k) | Median wage | Top skills |",
                  "|---|---|---|---|---|---|"]
-    for L in ([] if india else sorted(roles, key=lambda x: -(x["annual_openings_thousands"] or 0))):
+    for L in ([] if by_place else sorted(roles, key=lambda x: -(x["annual_openings_thousands"] or 0))):
         wage = f"${L['median_wage']:,.0f}" if L["median_wage"] else "n/a"
         lines.append(f"| {L['title']} | {L['onet_code']} | {L['growth_pct_10yr']}% | "
                      f"{L['annual_openings_thousands']} | {wage} | {', '.join(L['top_skills'][:8])} |")
