@@ -57,6 +57,11 @@ OTHER_H = re.compile(r"\b(benefits?|perks|about (?:us|the company|the team)|comp
                      r"responsibilities|what you(?:'ll)? do|the role|equal opportunity|eeo|our values|how to apply)\b", re.I)
 BULLET = re.compile(r"^\s*(?:[-*•●▪–]|\d{1,2}[.)])\s+")
 
+# A bond ties a new hire to the employer for a term. Only bond wording, or a service agreement with a term, counts:
+# a plain "service agreement" is usually a contract the job manages (a "master service agreement"), not a knockout.
+BOND = (r"service bond|employment bond|bond (?:of|for) \d+\s*(?:years?|months?)|"
+        r"(?<!master )service agreement (?:of|for) \d+\s*(?:years?|months?)")
+
 KNOCKOUTS = [  # [vendor] application questions that screen out before any ranking
     ("work authorization", re.compile(r"\b(authori[sz]ed to work|work authori[sz]ation|right to work|sponsor(?:ship)?|visa)\b", re.I)),
     ("security clearance", re.compile(r"\b(clearance|ts/sci|top secret|secret clearance|public trust|polygraph)\b", re.I)),
@@ -67,12 +72,12 @@ KNOCKOUTS = [  # [vendor] application questions that screen out before any ranki
     # Asked on Indian application forms and in recruiter screens before any ranking [VWC: India recruitment practice]
     ("notice period", re.compile(r"\b(notice period|immediate joiners?|serving notice|join(?:ing)? within \d+\s*(?:days|weeks))\b", re.I)),
     ("current or expected CTC", re.compile(r"\b((?:current|expected|present)\s+ctc|ctc\s+expectations?)\b", re.I)),
-    ("service agreement or bond", re.compile(r"\b(service (?:agreement|bond)|employment bond|bond (?:of|for) \d+\s*(?:years?|months?))\b", re.I)),
+    ("service agreement or bond", re.compile(rf"\b({BOND})\b", re.I)),
 ]
 
 FORM_ONLY = re.compile(r"\b(authori[sz]ed to work|work authori[sz]ation|sponsorship|right to work|u\.?s\.? citizen|"
                        r"background check|drug (?:test|screen)|equal opportunity|"
-                       r"notice period|immediate joiners?|(?:current|expected) ctc|service (?:agreement|bond))\b", re.I)
+                       r"notice period|immediate joiners?|(?:current|expected) ctc|" + BOND + r")\b", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE = re.compile(r"(?<![\d-])(?:\+\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{4}(?![\d-])"  # US and international
                    r"|(?<![\d-])(?:\+?91[\s.-]?|0)?[6-9]\d{4}[\s.-]?\d{5}(?![\d-])")  # Indian mobile, 5-5 grouping: +91 98765 43210

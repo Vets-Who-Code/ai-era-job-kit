@@ -246,6 +246,37 @@ class TestIndiaResume(unittest.TestCase):
         self.assertIn("service agreement or bond", {k["knockout"] for k in q2["knockouts"]})
 
 
+class TestBondKnockout(unittest.TestCase):
+    """The bond knockout runs in every market, so it must not catch a US qualification."""
+
+    @staticmethod
+    def split(line):
+        q = sg.split_posting("Engineer", "Requirements:\n- 5+ years building backend services in Python\n- " + line + "\n")
+        bond = [k for k in q["knockouts"] if k["knockout"] == "service agreement or bond"]
+        return [b["text"] for b in q["basic"]], bond
+
+    def test_us_master_service_agreement_stays_a_graded_qualification(self):
+        for line in ("Experience owning a master service agreement with a cloud vendor",
+                     "Managed a Master Service Agreement for 3 years with AWS",
+                     "Drafted service agreements and SLAs with enterprise customers"):
+            basic, bond = self.split(line)
+            self.assertIn(line, basic, line)
+            self.assertEqual(bond, [], line)
+
+    def test_indian_service_bond_is_a_knockout(self):
+        for line in ("A service bond applies to all freshers", "Candidates must sign a bond of 2 years",
+                     "Employment bond for 18 months"):
+            basic, bond = self.split(line)
+            self.assertNotIn(line, basic, line)
+            self.assertEqual(len(bond), 1, line)
+
+    def test_indian_service_agreement_with_a_term_is_a_knockout(self):
+        for line in ("Freshers sign a service agreement of 2 years", "Service Agreement for 6 months applies"):
+            basic, bond = self.split(line)
+            self.assertNotIn(line, basic, line)
+            self.assertEqual(len(bond), 1, line)
+
+
 class TestResumeScoreCli(unittest.TestCase):
     def run_main(self, args, **patches):
         with tempfile.TemporaryDirectory() as d:  # outside any git repo, as the scripts require
