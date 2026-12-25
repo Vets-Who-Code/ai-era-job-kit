@@ -189,7 +189,10 @@ PERSONAL = [  # [VWC] details a screener doesn't need to judge the work. Common 
     ("Date of birth or age", re.compile(r"\b(date of birth|d\.\s?o\.\s?b\.?|dob|born on)\b|^\s*age\s*[:\-]", re.I)),
     ("Marital status", re.compile(r"\bmarital status\b", re.I)),
     ("A parent's or spouse's name", re.compile(r"\b(father|mother|husband|spouse|guardian)['’]?s?\s+name\b", re.I)),
-    ("Gender, religion or caste", re.compile(r"^\s*(gender|sex|religion|caste|community)\s*[:\-]", re.I)),
+    # "Community:" asks for caste only when the answer is a reservation category; otherwise it is usually community work
+    ("Gender, religion or caste", re.compile(r"^\s*(gender|sex|religion|caste)\s*[:\-]|^\s*community\s*[:\-]\s*"
+                                             r"(?:general|gen|open|oc|obc(?:[- ]?n?cl)?|sc|st|sc\s*/\s*st|ews|bc|ebc|mbc|sbc|"
+                                             r"nt|vjnt)\s*(?:\(.*\))?\s*$", re.I)),
     ("Nationality", re.compile(r"^\s*nationality\s*[:\-]", re.I)),
     ("ID numbers (Aadhaar, PAN, passport)", re.compile(r"\b(aadhaa?r|pan (?:no|number|card)|passport (?:no|number))\b", re.I)),
     ("A declaration", re.compile(r"\bi hereby declare\b|^\s*declaration\s*:?\s*$", re.I)),

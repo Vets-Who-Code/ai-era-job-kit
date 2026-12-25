@@ -255,6 +255,16 @@ class TestIndiaResume(unittest.TestCase):
         self.assertNotIn("personal_details", us)
         self.assertEqual(us["market"], "us")
 
+    def test_community_lines_are_flagged_only_when_they_give_a_caste_category(self):
+        flagged = lambda line: "Gender, religion or caste" in {f["flag"] for f in rs.personal_details(line)}
+        for line in ("Community: OBC", "Community - SC/ST", "community: General", "Community: OBC-NCL",
+                     "Community: EWS (certificate available)", "Caste: Example", "Religion: Example", "Gender: Male"):
+            self.assertTrue(flagged(line), line)
+        for line in ("Community: Organised PyCon India meetups in Pune", "Community - Open source maintainer",
+                     "Community: General Assembly bootcamp mentor", "Community: SC Johnson volunteer day",
+                     "Community work: taught Python to 40 students"):
+            self.assertFalse(flagged(line), line)
+
     def test_personal_details_never_change_the_score(self):
         a = rs.score(INDIA_RESUME, self.rows, self.posts, market="in")
         b = rs.score(INDIA_RESUME, self.rows, self.posts, market="us")
