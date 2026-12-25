@@ -22,7 +22,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from jobdata import bls as bls_mod, demand as dm, onet as onet_mod, postings as post_mod  # noqa: E402
-from jobdata import markets as markets_mod, plfs as plfs_mod, regions  # noqa: E402
+from jobdata import markets as markets_mod, plfs as plfs_mod  # noqa: E402
 from jobdata.net import FetchError  # noqa: E402
 
 
@@ -40,7 +40,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         market = markets_mod.get(a.market)
-        place = regions.resolve(a.location) if a.location and market.code == "in" else None
+        place = markets_mod.place(market, a.location)
     except ValueError as e:
         ap.error(str(e))
     india = market.code == "in"

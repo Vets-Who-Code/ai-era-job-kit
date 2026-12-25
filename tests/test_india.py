@@ -64,6 +64,28 @@ class TestMarkets(unittest.TestCase):
         fake.context.assert_called_with([])
 
 
+class TestLocationCheck(unittest.TestCase):
+    """--location is refused the same way by every script that takes --market."""
+
+    def test_place_resolves_for_india_and_is_refused_for_the_us(self):
+        self.assertEqual(markets.place(markets.get("in"), "Bangalore")["states"], ["Karnataka"])
+        self.assertIsNone(markets.place(markets.get("us"), None))
+        with self.assertRaisesRegex(ValueError, "only used with --market in"):
+            markets.place(markets.get("us"), "Bangalore")
+        with self.assertRaises(ValueError):
+            markets.place(markets.get("in"), "Atlantis")
+
+    def test_market_snapshot_refuses_location_for_the_us_before_any_pull(self):
+        import market_snapshot as ms
+        no_pull = mock.patch.object(ms.onet_mod, "Onet", side_effect=AssertionError("pulled before checking input"))
+        for args in (["--location", "Bangalore"], ["--market", "us", "--location", "Pune"],
+                     ["--market", "in", "--location", "Atlantis"], ["--market", "eu"]):
+            err = io.StringIO()
+            with no_pull, contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+                ms.main(["--roles", "software developer", *args])
+            self.assertEqual(cm.exception.code, 2, args)
+
+
 class TestRegions(unittest.TestCase):
     def test_aliases_land_on_one_city_and_its_state(self):
         for text, city, state in [("Bangalore", "Bengaluru", "Karnataka"), ("Bengaluru, Karnataka, India", "Bengaluru", "Karnataka"),

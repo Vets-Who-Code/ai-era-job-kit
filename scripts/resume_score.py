@@ -65,7 +65,6 @@ from jobdata import demand as dm  # noqa: E402
 from jobdata import docs, lexicon  # noqa: E402
 from jobdata import markets as markets_mod  # noqa: E402
 from jobdata import plfs as plfs_mod  # noqa: E402
-from jobdata import regions  # noqa: E402
 from jobdata import onet as onet_mod  # noqa: E402
 from jobdata import postings as post_mod  # noqa: E402
 from jobdata.net import FetchError  # noqa: E402
@@ -360,10 +359,7 @@ def main(argv=None) -> int:
         ap.error("give --onet or --role")
     try:  # check the market and place before any file is read or any pull is made
         market = markets_mod.get(a.market)
-        if a.location and not market.takes_location:
-            raise ValueError(f"--location is only used with --market in (this run is --market {market.code})")
-        if a.location:
-            regions.resolve(a.location)
+        markets_mod.place(market, a.location)
     except ValueError as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2

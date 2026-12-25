@@ -48,6 +48,19 @@ def get(code: str | None) -> Market:
     return MARKETS[key]
 
 
+def place(market: Market, location: str | None) -> dict | None:
+    """Check --location against the market before any pull. Returns the resolved place, or None without a location.
+
+    Raises ValueError for a location in a market that doesn't take one, or a place that can't be resolved.
+    """
+    if not location:
+        return None
+    if not market.takes_location:
+        raise ValueError(f"--location is only used with --market in (this run is --market {market.code})")
+    from . import regions
+    return regions.resolve(location)
+
+
 def outlook(market: Market, onet_code: str, location: str | None = None, *, bls=None, plfs=None) -> dict:
     """The outlook block for a report. Raises FetchError when the live pull fails, like every source in the kit.
 
