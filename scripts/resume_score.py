@@ -98,6 +98,7 @@ def role_spans(lines: list[tuple[str, str]], now) -> list[tuple[float, float]]:
 def grade_skill(skill: str, vocab: dict, lines: list[tuple[str, str]], spans, now) -> tuple[str, str]:
     pats = [lexicon._pattern(a) for a in vocab.get(skill, [skill.lower()])]
     best_recent, best_old, listed, quote = None, None, False, ""
+    old_quote = ""
     for (sec, line), (_, end) in zip(lines, spans):
         if not any(p.search(line) for p in pats):
             continue
@@ -108,15 +109,14 @@ def grade_skill(skill: str, vocab: dict, lines: list[tuple[str, str]], spans, no
             if slot == "recent" and (best_recent is None or GRADES[g] > GRADES[best_recent]):
                 best_recent, quote = g, line
             if slot == "old" and (best_old is None or GRADES[g] > GRADES[best_old]):
-                best_old = g
-                quote = quote or line
+                best_old, old_quote = g, line
         else:
             listed = True
             quote = quote or line
     if best_recent:
         return best_recent, quote
     if best_old:
-        return "stale", quote
+        return "stale", old_quote
     if listed:
         return "listed", quote
     return "none", ""

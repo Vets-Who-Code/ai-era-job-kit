@@ -994,6 +994,17 @@ class TestResumeScoreRules(unittest.TestCase):
         spans = rs.role_spans(lines, now)
         return {k: rs.grade_skill(k, v, lines, spans, now)[0] for k in ("Python", "Kubernetes", "Terraform", "Apache Kafka", "Docker")}
 
+    def test_stale_evidence_quotes_the_strongest_old_role_without_replacing_recent_work(self):
+        import resume_score as rs
+        import screen_grade as sg
+        older = "- Built a Python service handling 450 requests daily"
+        recent = "- Wrote Python tools for the support team"
+        old_role = f"Engineer, Acme, Jun 2014 - Dec 2018\n- Used Python to process files\n{older}"
+        for current, expected in [("", ("stale", older)), (f"Developer, Beta, Jan 2024 - Present\n{recent}\n", ("applied", recent))]:
+            lines = sg.sections(f"Skills\nPython, Docker\n\nExperience\n{current}{old_role}")
+            actual = rs.grade_skill("Python", lexicon.build_vocab(), lines, rs.role_spans(lines, 2026), 2026)
+            self.assertEqual(actual, expected)
+
     def test_sales_teams_do_not_create_a_gap_and_excel_gets_credit(self):
         import resume_score as rs
         rows = [{"skill": name, "hot": False, "in_demand": False} for name in
